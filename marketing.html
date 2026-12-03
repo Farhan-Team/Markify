@@ -45,20 +45,6 @@
 :root[data-theme="dark"] .problem-result{background:#1B1918;border:1px solid var(--line)}
 .problem-note{margin-top:2rem;max-width:760px;font-size:.92rem}
 
-.service{border-top:1px solid var(--line)}
-.service-grid{display:grid;grid-template-columns:72px minmax(0,1fr);gap:2rem;align-items:start}
-.service .num{font:700 1.1rem 'Space Grotesk',sans-serif;color:var(--orange)}
-.service h2{margin:0 0 .5rem}
-.service h3{font-size:1.15rem;margin:0 0 1rem;color:var(--ink)}
-.service p{max-width:760px;margin-bottom:.8rem}
-.service ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.2rem;list-style:none;margin:1.6rem 0;max-width:860px}
-.service li{border-top:1px solid var(--line);padding:.7rem 0;color:var(--slate);font-size:.94rem}
-.service li::before{content:"→";color:var(--orange);margin-right:.6rem}
-.goal{margin-top:1.2rem;padding:1.1rem 1.3rem;background:var(--fog);border-left:3px solid var(--orange);max-width:860px}
-.goal strong{color:var(--ink)}
-.service .svc-more{display:inline-flex;margin-top:1.2rem;font:600 .88rem 'Space Grotesk',sans-serif;color:var(--orange);text-decoration:none}
-.service .svc-more:hover{text-decoration:underline}
-.service:nth-child(even) .goal,.service:nth-child(even){--x:0}
 
 .connected{background:#111;color:#fff}
 :root[data-theme="dark"] .connected{background:#1B1918;border-block:1px solid var(--line)}
@@ -79,20 +65,58 @@
 @media(max-width:1020px){.process-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
   .problem-layout{grid-template-columns:1fr;gap:1.6rem}
-  .service-grid{grid-template-columns:44px minmax(0,1fr);gap:1rem}
-  .service ul{grid-template-columns:1fr}
   .connected .points{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
   .problem-result{padding:1.4rem;min-height:0}
   .problem-option{padding:14px 12px;font-size:.84rem;gap:10px}
-  .service-grid{grid-template-columns:1fr;gap:.3rem}
-  .service .num{font-size:.9rem}
   .connected .points,.process-grid{grid-template-columns:1fr}
   .process .step{min-height:0}
   .bar{grid-template-columns:82px 1fr}
 }
 
+/* ===== marketing services — dark showcase with sticky index ===== */
+.mk-svc{--ink:#F2F0EC;--paper:#121110;--fog:#1B1918;--line:rgba(242,240,236,.14);--slate:#B3ADA4;background:#121110;color:var(--ink);padding-block:clamp(3rem,6vw,5.5rem);border-top:1px solid #2C2925;color-scheme:dark}
+.mk-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:3rem;align-items:start}
+.mk-index{position:sticky;top:calc(var(--header-h) + 24px);display:flex;flex-direction:column;gap:2px}
+.mk-index a{display:flex;align-items:center;gap:.8rem;min-height:44px;padding:0 .9rem;border-radius:10px;color:#B3ADA4;text-decoration:none;font:600 .92rem 'Space Grotesk',sans-serif;transition:background .2s,color .2s}
+.mk-index a span{font-size:.78rem;color:#6E6860;width:22px}
+.mk-index a:hover{color:#F2F0EC;background:#1A1816}
+.mk-index a.active{color:#F2F0EC;background:#1A1816}
+.mk-index a.active span{color:var(--orange)}
+.mk-label{font:600 .75rem 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF8A4C;margin:0 0 .8rem}
+.mk-index .mk-label{padding-left:.9rem}
+.mk-list{display:flex;flex-direction:column;gap:1.4rem}
+.mk-card{position:relative;overflow:hidden;background:#1A1816;border:1px solid #2C2925;border-radius:24px;padding:clamp(1.5rem,3.5vw,2.75rem);scroll-margin-top:calc(var(--header-h) + 20px);transition:border-color .3s}
+.mk-card:hover{border-color:rgba(244,98,13,.55)}
+.mk-ghost{position:absolute;right:-.06em;top:-.22em;font:700 clamp(7rem,16vw,12rem)/1 'Space Grotesk',sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(244,98,13,.22);letter-spacing:-.05em;pointer-events:none;user-select:none}
+.mk-top{position:relative;display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem}
+.mk-ic{width:52px;height:52px;border-radius:14px;background:var(--orange);color:#121110;display:flex;align-items:center;justify-content:center}
+.mk-ic svg{width:26px;height:26px}
+.mk-num{font:600 .9rem 'Space Grotesk',sans-serif;color:#F2F0EC}.mk-num i{font-style:normal;color:#6E6860}
+.mk-card h2{position:relative;color:#F2F0EC;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1;letter-spacing:-.035em}
+.mk-card h3{position:relative;margin:.7rem 0 0;font-size:clamp(1.1rem,2vw,1.35rem);font-weight:500;color:#FF8A4C;letter-spacing:-.01em}
+.mk-body{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2.2rem;margin-top:1.8rem}
+.mk-copy p{color:#B3ADA4;font-size:1rem;line-height:1.65;margin-bottom:.9rem}
+.mk-inc ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+.mk-inc li{display:inline-flex;align-items:center;gap:.45rem;font-size:.86rem;padding:.5rem .8rem;border-radius:999px;background:#26231F;border:1px solid #2C2925;color:#E6E1D9;transition:border-color .2s,color .2s}
+.mk-inc li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);flex:none}
+.mk-inc li:hover{border-color:var(--orange);color:#fff}
+.mk-goal{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;margin-top:2rem;padding:1.4rem 1.6rem;border-radius:16px;background:#121110;border:1px solid #2C2925}
+.mk-goal .mk-label{margin-bottom:.35rem}
+.mk-goal-txt{margin:0;max-width:560px;color:#F2F0EC;font:600 1.12rem/1.4 'Space Grotesk',sans-serif}
+.mk-cta{display:inline-flex;align-items:center;gap:.5rem;min-height:52px;padding:0 1.5rem;border-radius:999px;background:var(--orange);color:#fff;font:600 .95rem 'Space Grotesk',sans-serif;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.mk-cta:hover{transform:translateY(-2px)}
+.mk-cta svg{width:16px;height:16px}
+@media(max-width:1000px){
+  .mk-layout{grid-template-columns:1fr;gap:1.6rem}
+  .mk-index{position:static;flex-direction:row;overflow-x:auto;gap:.4rem;scrollbar-width:none;padding-bottom:.2rem}
+  .mk-index::-webkit-scrollbar{display:none}
+  .mk-index .mk-label{display:none}
+  .mk-index a{flex:none;border:1px solid #2C2925;border-radius:999px}
+  .mk-body{grid-template-columns:1fr;gap:1.4rem}
+}
+@media(max-width:560px){.mk-cta{width:100%;justify-content:center}.mk-goal{padding:1.2rem}}
 </style>
 </head>
 <body data-page="marketing">
@@ -181,111 +205,151 @@
   </div>
 </section>
 
-<div id="services">
-<section class="service" id="digital-marketing">
-  <div class="wrap service-grid reveal">
-    <div class="num">01</div>
-    <div>
+<div id="services" class="mk-svc">
+  <div class="wrap mk-layout">
+    <nav class="mk-index" aria-label="Marketing services">
+      <p class="mk-label">8 services</p>
+      <a href="#digital-marketing"><span>01</span>Digital Marketing</a><a href="#seo"><span>02</span>SEO &amp; AI Search</a><a href="#ecommerce"><span>03</span>eCommerce Marketing</a><a href="#social"><span>04</span>Social Media</a><a href="#branding"><span>05</span>Branding &amp; Design</a><a href="#video"><span>06</span>Video Editing</a><a href="#email"><span>07</span>Email Marketing</a><a href="#automation"><span>08</span>Marketing Automation</a>
+    </nav>
+    <div class="mk-list">
+    <article class="mk-card reveal" id="digital-marketing">
+      <span class="mk-ghost" aria-hidden="true">01</span>
+      <div class="mk-top">
+        <span class="mk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l14-6v14L3 13zM7 13.5V19h3"/></svg></span>
+        <span class="mk-num">01 <i>/ 08</i></span>
+      </div>
       <h2>Digital Marketing</h2>
       <h3>Turn attention into measurable business opportunities.</h3>
-      <p>Your customers are already searching, comparing, scrolling, and researching online. The challenge is reaching them at the right moment and giving them a clear reason to choose you.</p><p>We create and manage digital marketing campaigns around your actual business goals — whether that means more qualified leads, enquiries, bookings, sales, or brand visibility.</p>
-      <ul><li>Digital marketing strategy</li><li>Campaign planning and management</li><li>Lead generation campaigns</li><li>Conversion-focused landing pages</li><li>Paid search and paid social campaigns</li><li>Audience research</li><li>Content strategy</li><li>Conversion rate optimisation</li><li>Marketing analytics and reporting</li><li>Campaign performance improvement</li></ul>
-      <div class="goal"><strong>The goal:</strong> Less random marketing activity. More measurable opportunities.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="seo">
-  <div class="wrap service-grid reveal">
-    <div class="num">02</div>
-    <div>
+      <div class="mk-body">
+        <div class="mk-copy"><p>Your customers are already searching, comparing, scrolling, and researching online. The challenge is reaching them at the right moment and giving them a clear reason to choose you.</p><p>We create and manage digital marketing campaigns around your actual business goals — whether that means more qualified leads, enquiries, bookings, sales, or brand visibility.</p></div>
+        <div class="mk-inc"><p class="mk-label">What’s included</p><ul><li>Digital marketing strategy</li><li>Campaign planning and management</li><li>Lead generation campaigns</li><li>Conversion-focused landing pages</li><li>Paid search and paid social campaigns</li><li>Audience research</li><li>Content strategy</li><li>Conversion rate optimisation</li><li>Marketing analytics and reporting</li><li>Campaign performance improvement</li></ul></div>
+      </div>
+      <div class="mk-goal">
+        <div><p class="mk-label">The goal</p><p class="mk-goal-txt">Less random marketing activity. More measurable opportunities.</p></div>
+        <a class="mk-cta" href="#contact">Get a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article class="mk-card reveal" id="seo">
+      <span class="mk-ghost" aria-hidden="true">02</span>
+      <div class="mk-top">
+        <span class="mk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-4-4M8 11h6"/></svg></span>
+        <span class="mk-num">02 <i>/ 08</i></span>
+      </div>
       <h2>SEO &amp; AI Search</h2>
       <h3>Get discovered where your customers are looking.</h3>
-      <p>Search is changing. People still use Google, but they are also asking ChatGPT, Google AI Overviews, Gemini, Perplexity, and other AI-powered systems for recommendations and answers.</p><p>We combine technical SEO, content, local search, authority building, and AI-search optimisation to improve how your business is found and understood.</p>
-      <ul><li>Technical SEO</li><li>On-page SEO</li><li>Local SEO</li><li>Keyword and search-intent research</li><li>Content strategy</li><li>Internal linking</li><li>Structured data</li><li>Google Business Profile optimisation</li><li>AI search optimisation</li><li>AEO / answer engine optimisation</li><li>GEO / generative engine optimisation</li><li>SEO audits</li><li>Search performance reporting</li></ul>
-      <div class="goal"><strong>The goal:</strong> Build sustainable search visibility that can bring the right people to your business.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="ecommerce">
-  <div class="wrap service-grid reveal">
-    <div class="num">03</div>
-    <div>
+      <div class="mk-body">
+        <div class="mk-copy"><p>Search is changing. People still use Google, but they are also asking ChatGPT, Google AI Overviews, Gemini, Perplexity, and other AI-powered systems for recommendations and answers.</p><p>We combine technical SEO, content, local search, authority building, and AI-search optimisation to improve how your business is found and understood.</p></div>
+        <div class="mk-inc"><p class="mk-label">What’s included</p><ul><li>Technical SEO</li><li>On-page SEO</li><li>Local SEO</li><li>Keyword and search-intent research</li><li>Content strategy</li><li>Internal linking</li><li>Structured data</li><li>Google Business Profile optimisation</li><li>AI search optimisation</li><li>AEO / answer engine optimisation</li><li>GEO / generative engine optimisation</li><li>SEO audits</li><li>Search performance reporting</li></ul></div>
+      </div>
+      <div class="mk-goal">
+        <div><p class="mk-label">The goal</p><p class="mk-goal-txt">Build sustainable search visibility that can bring the right people to your business.</p></div>
+        <a class="mk-cta" href="#contact">Get a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article class="mk-card reveal" id="ecommerce">
+      <span class="mk-ghost" aria-hidden="true">03</span>
+      <div class="mk-top">
+        <span class="mk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+        <span class="mk-num">03 <i>/ 08</i></span>
+      </div>
       <h2>eCommerce Marketing</h2>
       <h3>More than traffic. More customers and more revenue.</h3>
-      <p>Getting people to an online store is only part of the job. We work across your store and marketing channels to create a better path from discovery to purchase.</p>
-      <ul><li>eCommerce SEO</li><li>Shopify marketing</li><li>WooCommerce marketing</li><li>Product page optimisation</li><li>Category page optimisation</li><li>Product-feed strategy</li><li>Conversion optimisation</li><li>Content and merchandising</li><li>Email campaigns</li><li>Retention marketing</li><li>Social media campaigns</li><li>Performance marketing</li><li>Analytics and revenue tracking</li></ul>
-      <div class="goal"><strong>The goal:</strong> Turn your online store into a stronger acquisition and revenue channel.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="social">
-  <div class="wrap service-grid reveal">
-    <div class="num">04</div>
-    <div>
+      <div class="mk-body">
+        <div class="mk-copy"><p>Getting people to an online store is only part of the job. We work across your store and marketing channels to create a better path from discovery to purchase.</p></div>
+        <div class="mk-inc"><p class="mk-label">What’s included</p><ul><li>eCommerce SEO</li><li>Shopify marketing</li><li>WooCommerce marketing</li><li>Product page optimisation</li><li>Category page optimisation</li><li>Product-feed strategy</li><li>Conversion optimisation</li><li>Content and merchandising</li><li>Email campaigns</li><li>Retention marketing</li><li>Social media campaigns</li><li>Performance marketing</li><li>Analytics and revenue tracking</li></ul></div>
+      </div>
+      <div class="mk-goal">
+        <div><p class="mk-label">The goal</p><p class="mk-goal-txt">Turn your online store into a stronger acquisition and revenue channel.</p></div>
+        <a class="mk-cta" href="#contact">Get a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article class="mk-card reveal" id="social">
+      <span class="mk-ghost" aria-hidden="true">04</span>
+      <div class="mk-top">
+        <span class="mk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
+        <span class="mk-num">04 <i>/ 08</i></span>
+      </div>
       <h2>Social Media</h2>
       <h3>Give your brand something worth following.</h3>
-      <p>Social media should not become a weekly exercise in posting whatever happens to be on the content calendar. Your content should have a purpose.</p>
-      <ul><li>Social media strategy</li><li>Content planning</li><li>Social media management</li><li>Post and carousel design</li><li>Short-form content</li><li>Community engagement</li><li>Content calendars</li><li>Platform-specific campaigns</li><li>Social advertising</li><li>Performance reporting</li></ul>
-      <div class="goal"><strong>The goal:</strong> Build recognition, engagement, and a stronger relationship with your audience.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="branding">
-  <div class="wrap service-grid reveal">
-    <div class="num">05</div>
-    <div>
+      <div class="mk-body">
+        <div class="mk-copy"><p>Social media should not become a weekly exercise in posting whatever happens to be on the content calendar. Your content should have a purpose.</p></div>
+        <div class="mk-inc"><p class="mk-label">What’s included</p><ul><li>Social media strategy</li><li>Content planning</li><li>Social media management</li><li>Post and carousel design</li><li>Short-form content</li><li>Community engagement</li><li>Content calendars</li><li>Platform-specific campaigns</li><li>Social advertising</li><li>Performance reporting</li></ul></div>
+      </div>
+      <div class="mk-goal">
+        <div><p class="mk-label">The goal</p><p class="mk-goal-txt">Build recognition, engagement, and a stronger relationship with your audience.</p></div>
+        <a class="mk-cta" href="#contact">Get a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article class="mk-card reveal" id="branding">
+      <span class="mk-ghost" aria-hidden="true">05</span>
+      <div class="mk-top">
+        <span class="mk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4-4-7.5-9-7.5zM7.5 11h.01M10 7h.01M15 7.5h.01"/></svg></span>
+        <span class="mk-num">05 <i>/ 08</i></span>
+      </div>
       <h2>Branding &amp; Design</h2>
       <h3>Make your business look like the business you want to become.</h3>
-      <p>Your logo matters, but branding goes much further than a logo. We help businesses create brands that are clear, credible, and consistent across digital touchpoints.</p>
-      <ul><li>Brand identity</li><li>Logo design</li><li>Brand guidelines</li><li>Visual systems</li><li>Marketing materials</li><li>Social media design</li><li>Website visual direction</li><li>Presentation design</li><li>Ad creatives</li><li>Campaign graphics</li><li>UI / visual design</li></ul>
-      <div class="goal"><strong>The goal:</strong> Make your business easier to recognise, understand, and remember.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="video">
-  <div class="wrap service-grid reveal">
-    <div class="num">06</div>
-    <div>
+      <div class="mk-body">
+        <div class="mk-copy"><p>Your logo matters, but branding goes much further than a logo. We help businesses create brands that are clear, credible, and consistent across digital touchpoints.</p></div>
+        <div class="mk-inc"><p class="mk-label">What’s included</p><ul><li>Brand identity</li><li>Logo design</li><li>Brand guidelines</li><li>Visual systems</li><li>Marketing materials</li><li>Social media design</li><li>Website visual direction</li><li>Presentation design</li><li>Ad creatives</li><li>Campaign graphics</li><li>UI / visual design</li></ul></div>
+      </div>
+      <div class="mk-goal">
+        <div><p class="mk-label">The goal</p><p class="mk-goal-txt">Make your business easier to recognise, understand, and remember.</p></div>
+        <a class="mk-cta" href="#contact">Get a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article class="mk-card reveal" id="video">
+      <span class="mk-ghost" aria-hidden="true">06</span>
+      <div class="mk-top">
+        <span class="mk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg></span>
+        <span class="mk-num">06 <i>/ 08</i></span>
+      </div>
       <h2>Video Editing</h2>
       <h3>Turn raw footage into content people want to watch.</h3>
-      <p>We edit videos for businesses that need content for websites, social platforms, advertising, campaigns, presentations, and other digital channels.</p>
-      <ul><li>Short-form video editing</li><li>Reels and Shorts</li><li>Social media videos</li><li>Promotional videos</li><li>Video ads</li><li>YouTube editing</li><li>Motion graphics</li><li>Captions and subtitles</li><li>Product videos</li><li>Business presentations</li><li>Repurposing long-form content</li></ul>
-      <div class="goal"><strong>The goal:</strong> Create video content that communicates quickly and gives your audience a reason to keep watching.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="email">
-  <div class="wrap service-grid reveal">
-    <div class="num">07</div>
-    <div>
+      <div class="mk-body">
+        <div class="mk-copy"><p>We edit videos for businesses that need content for websites, social platforms, advertising, campaigns, presentations, and other digital channels.</p></div>
+        <div class="mk-inc"><p class="mk-label">What’s included</p><ul><li>Short-form video editing</li><li>Reels and Shorts</li><li>Social media videos</li><li>Promotional videos</li><li>Video ads</li><li>YouTube editing</li><li>Motion graphics</li><li>Captions and subtitles</li><li>Product videos</li><li>Business presentations</li><li>Repurposing long-form content</li></ul></div>
+      </div>
+      <div class="mk-goal">
+        <div><p class="mk-label">The goal</p><p class="mk-goal-txt">Create video content that communicates quickly and gives your audience a reason to keep watching.</p></div>
+        <a class="mk-cta" href="#contact">Get a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article class="mk-card reveal" id="email">
+      <span class="mk-ghost" aria-hidden="true">07</span>
+      <div class="mk-top">
+        <span class="mk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></span>
+        <span class="mk-num">07 <i>/ 08</i></span>
+      </div>
       <h2>Email Marketing</h2>
       <h3>Stay connected after the first click.</h3>
-      <p>Email gives businesses a direct way to educate prospects, follow up, promote products, bring previous customers back, and build long-term relationships.</p>
-      <ul><li>Email marketing strategy</li><li>Newsletter campaigns</li><li>Lead-nurturing sequences</li><li>Welcome emails</li><li>Promotional campaigns</li><li>Customer retention campaigns</li><li>Abandoned-cart emails</li><li>Segmentation</li><li>Email copywriting</li><li>Campaign design</li><li>Performance tracking</li></ul>
-      <div class="goal"><strong>The goal:</strong> Turn your existing audience and customer base into a stronger long-term marketing asset.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="automation">
-  <div class="wrap service-grid reveal">
-    <div class="num">08</div>
-    <div>
+      <div class="mk-body">
+        <div class="mk-copy"><p>Email gives businesses a direct way to educate prospects, follow up, promote products, bring previous customers back, and build long-term relationships.</p></div>
+        <div class="mk-inc"><p class="mk-label">What’s included</p><ul><li>Email marketing strategy</li><li>Newsletter campaigns</li><li>Lead-nurturing sequences</li><li>Welcome emails</li><li>Promotional campaigns</li><li>Customer retention campaigns</li><li>Abandoned-cart emails</li><li>Segmentation</li><li>Email copywriting</li><li>Campaign design</li><li>Performance tracking</li></ul></div>
+      </div>
+      <div class="mk-goal">
+        <div><p class="mk-label">The goal</p><p class="mk-goal-txt">Turn your existing audience and customer base into a stronger long-term marketing asset.</p></div>
+        <a class="mk-cta" href="#contact">Get a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article class="mk-card reveal" id="automation">
+      <span class="mk-ghost" aria-hidden="true">08</span>
+      <div class="mk-top">
+        <span class="mk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span>
+        <span class="mk-num">08 <i>/ 08</i></span>
+      </div>
       <h2>Marketing Automation</h2>
       <h3>Let your marketing system handle the repetitive work.</h3>
-      <p>We help businesses connect their marketing processes so routine work happens automatically while your team focuses on higher-value work.</p>
-      <ul><li>Lead capture automation</li><li>Email automation</li><li>Lead nurturing</li><li>CRM workflows</li><li>Customer follow-ups</li><li>Form-to-email workflows</li><li>Marketing integrations</li><li>Reporting automation</li><li>Customer segmentation</li><li>Campaign triggers</li><li>Workflow optimisation</li></ul>
-      <div class="goal"><strong>The goal:</strong> A marketing operation that keeps working even when your team is focused elsewhere.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
+      <div class="mk-body">
+        <div class="mk-copy"><p>We help businesses connect their marketing processes so routine work happens automatically while your team focuses on higher-value work.</p></div>
+        <div class="mk-inc"><p class="mk-label">What’s included</p><ul><li>Lead capture automation</li><li>Email automation</li><li>Lead nurturing</li><li>CRM workflows</li><li>Customer follow-ups</li><li>Form-to-email workflows</li><li>Marketing integrations</li><li>Reporting automation</li><li>Customer segmentation</li><li>Campaign triggers</li><li>Workflow optimisation</li></ul></div>
+      </div>
+      <div class="mk-goal">
+        <div><p class="mk-label">The goal</p><p class="mk-goal-txt">A marketing operation that keeps working even when your team is focused elsewhere.</p></div>
+        <a class="mk-cta" href="#contact">Get a free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
     </div>
   </div>
-</section>
 </div>
 
 <section class="connected"><div class="wrap"><span class="eyebrow">ONE BUSINESS. ONE SYSTEM.</span><h2>One Business. One Connected Marketing System.</h2><p>You do not necessarily need all eight services. Sometimes the problem is SEO. Sometimes it is conversion. Sometimes the brand is unclear. Sometimes you are generating leads but losing them during follow-up.</p><div class="points"><div><b>SEO</b><span>Can bring the visitor.</span></div><div><b>Content</b><span>Can build trust.</span></div><div><b>Design</b><span>Can strengthen the brand.</span></div><div><b>Social</b><span>Can create awareness.</span></div><div><b>Email</b><span>Can bring people back.</span></div><div><b>Automation</b><span>Can keep the process moving.</span></div></div><p>We connect the pieces that make sense for your business.</p></div></section>
@@ -376,6 +440,14 @@
       p[1].innerHTML='<strong>Goal:</strong> '+d.goal;
     });
   });
+})();
+
+// services index: highlight the service in view
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.mk-index a'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)});}})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('.mk-card').forEach(function(c){io.observe(c)});
 })();
 </script>
 </body>
