@@ -45,21 +45,6 @@
 :root[data-theme="dark"] .problem-result{background:#1B1918;border:1px solid var(--line)}
 .problem-note{margin-top:2rem;max-width:760px;font-size:.92rem}
 
-.service{border-top:1px solid var(--line)}
-.service-grid{display:grid;grid-template-columns:72px minmax(0,1fr);gap:2rem;align-items:start}
-.service .num{font:700 1.1rem 'Space Grotesk',sans-serif;color:var(--orange)}
-.service h2{margin:0 0 .5rem}
-.service h3{font-size:1.15rem;margin:0 0 1rem;color:var(--ink)}
-.service p{max-width:760px;margin-bottom:.8rem}
-.service ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.2rem;list-style:none;margin:1.6rem 0;max-width:860px}
-.service li{border-top:1px solid var(--line);padding:.7rem 0;color:var(--slate);font-size:.94rem}
-.service li::before{content:"→";color:var(--orange);margin-right:.6rem}
-.goal{margin-top:1.2rem;padding:1.1rem 1.3rem;background:var(--fog);border-left:3px solid var(--orange);max-width:860px}
-.goal strong{color:var(--ink)}
-.service .svc-more{display:inline-flex;margin-top:1.2rem;font:600 .88rem 'Space Grotesk',sans-serif;color:var(--orange);text-decoration:none}
-.service .svc-more:hover{text-decoration:underline}
-.service:nth-child(even) .goal,.service:nth-child(even){--x:0}
-
 .connected{background:#111;color:#fff}
 :root[data-theme="dark"] .connected{background:#1B1918;border-block:1px solid var(--line)}
 .connected h2{color:#fff;max-width:20ch;margin-bottom:1rem}
@@ -79,20 +64,205 @@
 @media(max-width:1020px){.process-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
   .problem-layout{grid-template-columns:1fr;gap:1.6rem}
-  .service-grid{grid-template-columns:44px minmax(0,1fr);gap:1rem}
-  .service ul{grid-template-columns:1fr}
   .connected .points{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
   .problem-result{padding:1.4rem;min-height:0}
   .problem-option{padding:14px 12px;font-size:.84rem;gap:10px}
-  .service-grid{grid-template-columns:1fr;gap:.3rem}
-  .service .num{font-size:.9rem}
   .connected .points,.process-grid{grid-template-columns:1fr}
   .process .step{min-height:0}
   .bar{grid-template-columns:82px 1fr}
 }
 
+/* ===== marketing services: V4 animated rows ===== */
+.gv{position:relative;height:440px;border-radius:28px;background:#1A1816;border:1px solid #2C2925;overflow:hidden;font-family:Inter,sans-serif;color:#F2F0EC}
+.gv *{box-sizing:border-box}
+.gp{position:absolute;background:#121110;border:1px solid #2C2925;border-radius:16px}
+.gl{display:block;height:8px;border-radius:4px;background:#2C2925}
+.gs{font:600 11px 'Space Grotesk',sans-serif;color:#8C867D;letter-spacing:.04em}
+.gtx{font:600 13px 'Space Grotesk',sans-serif;color:#F2F0EC;white-space:nowrap}
+.gcur{position:absolute;width:22px;height:22px;z-index:9;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.grip{position:absolute;width:34px;height:34px;margin:-6px 0 0 -12px;border-radius:50%;border:2px solid #F4620D;opacity:0;z-index:8}
+.gtoast{position:absolute;top:18px;right:18px;z-index:10;display:flex;gap:10px;align-items:center;padding:10px 14px 10px 10px;border-radius:14px;background:#F2F0EC;color:#121110;box-shadow:0 14px 30px -10px rgba(0,0,0,.7);transform:translateX(150%)}
+.gtoast i{width:30px;height:30px;border-radius:50%;background:#F4620D;color:#121110;display:flex;align-items:center;justify-content:center;font:700 14px 'Space Grotesk',sans-serif;font-style:normal;flex:none}
+.gtoast b{display:block;font:600 13px 'Space Grotesk',sans-serif}.gtoast small{font-size:11px;color:#57534C}
+.gbtn{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:999px;font:600 12px 'Space Grotesk',sans-serif}
+@keyframes g-toast{0%,62%{transform:translateX(150%)}68%,92%{transform:none}100%{transform:translateX(150%)}}
+@keyframes g-fade{0%,8%{opacity:0}14%,92%{opacity:1}100%{opacity:0}}
+/* 1 digital marketing: ad click -> form -> lead */
+.dm .ad{left:6%;top:28px;width:50%;height:214px;padding:14px;animation:dm-ad 8s infinite}
+.dm .img{margin-top:12px;height:96px;border-radius:10px;background:#2A1A10;position:relative;overflow:hidden}
+.dm .img:before{content:"";position:absolute;width:74px;height:74px;border-radius:50%;background:#F4620D;left:18px;top:30px}
+.dm .img:after{content:"";position:absolute;width:44%;height:12px;border-radius:6px;background:#F2F0EC;right:16px;top:28px;box-shadow:0 22px 0 -2px #6E6860}
+.dm .lm{left:14px;bottom:14px;height:30px;padding:0 14px;border:1.5px solid #F4620D;color:#FF8A4C;animation:dm-lm 8s infinite}
+.dm .form{left:44%;width:50%;top:218px;height:194px;padding:16px;z-index:2}
+.dm .fld{height:34px;margin-top:10px;border:1px solid #2C2925;border-radius:8px;display:flex;align-items:center;padding:0 10px}
+.dm .fld span{height:7px;border-radius:4px;background:#B3ADA4;width:0}
+.dm .f1 span{animation:dm-f1 8s infinite}.dm .f2 span{animation:dm-f2 8s infinite}
+.dm .sub{position:relative;margin-top:12px;height:36px;border-radius:999px;background:#F4620D;color:#121110;display:flex;align-items:center;justify-content:center;font:600 13px 'Space Grotesk',sans-serif;animation:dm-sub 8s infinite}
+.dm .gcur{animation:dm-cur 8s infinite}.dm .r1{left:calc(6% + 64px);top:213px;animation:g-r1 8s infinite}.dm .r2{left:69%;top:370px;animation:g-r2 8s infinite}.dm .gtoast{animation:g-toast 8s infinite}
+@keyframes dm-cur{0%{left:24%;top:430px;opacity:0}6%{opacity:1}18%,24%{left:calc(6% + 64px);top:213px}48%,92%{left:69%;top:370px;opacity:1}100%{left:69%;top:370px;opacity:0}}
+@keyframes dm-ad{0%,18%{border-color:#2C2925}21%,30%{border-color:#F4620D}36%,100%{border-color:#2C2925}}
+@keyframes dm-lm{0%,19%{background:transparent;color:#FF8A4C}21%,26%{background:#F4620D;color:#121110}30%,100%{background:transparent;color:#FF8A4C}}
+@keyframes dm-f1{0%,27%{width:0}36%,92%{width:64%}100%{width:0}}
+@keyframes dm-f2{0%,37%{width:0}46%,92%{width:48%}100%{width:0}}
+@keyframes dm-sub{0%,52%{transform:none}55%{transform:scale(.95)}58%,100%{transform:none}}
+@keyframes g-r1{0%,19%{opacity:0;transform:scale(.4)}21%{opacity:1}32%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes g-r2{0%,52%{opacity:0;transform:scale(.4)}55%{opacity:1}66%,100%{opacity:0;transform:scale(1.7)}}
+/* 2 seo: search, climb to #1, AI citation */
+.seo .bar{left:6%;right:6%;top:26px;height:44px;border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 18px;color:#8C867D}
+.seo .q{display:inline-block;overflow:hidden;white-space:nowrap;font-size:14px;color:#F2F0EC;width:0;animation:seo-q 8s steps(24) infinite}
+.seo .res{left:6%;right:6%;height:52px;border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 14px}
+.seo .res b{width:20px;height:20px;border-radius:50%;background:#2C2925;flex:none}
+.seo .res div{flex:1;display:flex;flex-direction:column;gap:6px}
+.seo .a{top:86px;animation:seo-dn 8s ease-in-out infinite}.seo .b{top:146px;animation:seo-dn 8s ease-in-out infinite}
+.seo .me{top:206px;z-index:2;background:#2A1A10;border:1.5px solid #F4620D;animation:seo-up 8s ease-in-out infinite}
+.seo .me b{background:#F4620D}.seo .me .gtx{color:#FF8A4C}
+.seo .rk{font:700 12px 'Space Grotesk',sans-serif;color:#8C867D;width:18px}.seo .me .rk{color:#FF8A4C}
+.seo .ai{left:6%;right:6%;top:282px;height:132px;padding:16px}
+.seo .cite{display:inline-flex;margin-top:14px;padding:6px 12px;border-radius:999px;background:#F4620D;color:#121110;font:600 12px 'Space Grotesk',sans-serif;transform:scale(0);animation:seo-cite 8s ease-out infinite}
+@keyframes seo-q{0%{width:0}16%,92%{width:24ch}100%{width:24ch}}
+@keyframes seo-up{0%,22%{transform:none}46%,92%{transform:translateY(-120px)}100%{transform:none}}
+@keyframes seo-dn{0%,22%{transform:none}46%,92%{transform:translateY(60px)}100%{transform:none}}
+@keyframes seo-cite{0%,52%{transform:scale(0)}58%{transform:scale(1.12)}62%,92%{transform:scale(1)}100%{transform:scale(0)}}
+/* 3 ecommerce: add to cart -> checkout -> order */
+.ec .prod{left:6%;top:28px;width:44%;height:384px;padding:14px}
+.ec .pim{height:184px;border-radius:12px;background:#2A1A10;position:relative}
+.ec .pim:before{content:"";position:absolute;left:50%;top:38px;width:58px;height:118px;margin-left:-29px;border-radius:18px;background:#F4620D}
+.ec .pim:after{content:"";position:absolute;left:50%;top:26px;width:26px;height:16px;margin-left:-13px;border-radius:5px;background:#F2F0EC}
+.ec .add{left:14px;right:14px;bottom:14px;height:40px;background:#F4620D;color:#121110;font-size:13px;animation:ec-add 8s infinite}
+.ec .cart{right:6%;top:28px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;color:#F2F0EC;animation:ec-cart 8s infinite}
+.ec .badge{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:#F4620D;color:#121110;overflow:hidden;font:700 12px/22px 'Space Grotesk',sans-serif;text-align:center}
+.ec .badge span{display:block;animation:ec-num 8s infinite}
+.ec .fly{position:absolute;width:16px;height:16px;border-radius:50%;background:#F4620D;z-index:7;opacity:0;animation:ec-fly 8s ease-in infinite}
+.ec .sum{right:6%;width:40%;top:100px;height:210px;padding:16px}
+.ec .row{display:flex;gap:10px;align-items:center;margin-top:12px}.ec .row b{width:34px;height:34px;border-radius:8px;background:#2A1A10;flex:none;position:relative}.ec .row b:after{content:"";position:absolute;inset:9px 12px;border-radius:4px;background:#F4620D}
+.ec .row div{flex:1;display:flex;flex-direction:column;gap:6px}
+.ec .chk{left:16px;right:16px;bottom:16px;height:38px;background:#F2F0EC;color:#121110;font-size:13px;animation:ec-chk 8s infinite}
+.ec .gcur{animation:ec-cur 8s infinite}.ec .r1{left:28%;top:376px;animation:g-r1 8s infinite}.ec .r2{left:73%;top:263px;animation:g-r2 8s infinite}.ec .gtoast{animation:g-toast 8s infinite}
+@keyframes ec-cur{0%{left:44%;top:430px;opacity:0}6%{opacity:1}17%,24%{left:28%;top:376px}48%,92%{left:73%;top:263px;opacity:1}100%{left:73%;top:263px;opacity:0}}
+@keyframes ec-add{0%,19%{transform:none}21%{transform:scale(.95)}24%,100%{transform:none}}
+@keyframes ec-fly{0%,22%{left:28%;top:368px;opacity:0}24%{opacity:1}36%{left:calc(94% - 34px);top:46px;opacity:1}38%,100%{left:calc(94% - 34px);top:46px;opacity:0}}
+@keyframes ec-num{0%,36%{transform:none}40%,92%{transform:translateY(-22px)}100%{transform:none}}
+@keyframes ec-cart{0%,36%{transform:none}39%{transform:scale(1.15) rotate(-6deg)}43%,100%{transform:none}}
+@keyframes ec-chk{0%,52%{transform:none}55%{transform:scale(.95)}58%,100%{transform:none}}
+/* 4 social: like, likes roll, comments */
+.so .post{left:50%;top:20px;bottom:20px;width:min(330px,82%);transform:translateX(-50%);padding:14px}
+.so .hd{display:flex;align-items:center;gap:10px}.so .av{width:30px;height:30px;border-radius:50%;background:#F4620D;flex:none}
+.so .pic{margin-top:12px;height:176px;border-radius:12px;background:#2A1A10;position:relative;overflow:hidden}
+.so .pic:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#F4620D;right:-30px;top:-40px}
+.so .pic:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:#121110;clip-path:polygon(0 60%,30% 10%,55% 70%,80% 30%,100% 55%,100% 100%,0 100%)}
+.so .act{position:relative;display:flex;gap:16px;align-items:center;margin-top:12px;color:#F2F0EC}
+.so .heart{width:24px;height:24px;animation:so-heart 8s infinite}
+.so .fh{position:absolute;left:4px;top:0;width:14px;height:14px;color:#F4620D;opacity:0;animation:so-float 8s ease-out infinite}
+.so .fh2{left:14px;animation-delay:.25s}.so .fh3{left:-4px;animation-delay:.5s}
+.so .likes{height:18px;overflow:hidden;margin-top:8px}.so .likes div{animation:so-roll 8s infinite}.so .likes span{display:block;height:18px;font:600 13px/18px 'Space Grotesk',sans-serif}
+.so .cm{margin-top:8px;display:inline-block;padding:7px 12px;border-radius:14px;background:#26231F;font-size:12px;opacity:0;transform:translateY(8px)}
+.so .c1{animation:so-c1 8s infinite}.so .c2{animation:so-c2 8s infinite}
+@keyframes so-heart{0%,20%{fill:none;color:#F2F0EC;transform:none}24%{fill:#F4620D;color:#F4620D;transform:scale(1.35)}28%,92%{fill:#F4620D;color:#F4620D;transform:none}100%{fill:none;color:#F2F0EC}}
+@keyframes so-float{0%,22%{opacity:0;transform:none}26%{opacity:1}50%,100%{opacity:0;transform:translateY(-90px) scale(1.3)}}
+@keyframes so-roll{0%,24%{transform:none}30%,44%{transform:translateY(-18px)}50%,92%{transform:translateY(-36px)}100%{transform:none}}
+@keyframes so-c1{0%,52%{opacity:0;transform:translateY(8px)}58%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes so-c2{0%,66%{opacity:0;transform:translateY(8px)}72%,92%{opacity:1;transform:none}100%{opacity:0}}
+/* 5 branding: mark assembles, palette, type, card */
+.br .stage{left:6%;top:28px;width:50%;height:262px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.br .mark{position:relative;width:110px;height:96px}
+.br .m1{position:absolute;left:0;top:6px;width:84px;height:84px;border-radius:50%;background:#F4620D;transform:scale(0);animation:br-m1 8s infinite}
+.br .m2{position:absolute;right:0;top:22px;width:52px;height:52px;border-radius:12px;background:#F2F0EC;opacity:0;animation:br-m2 8s infinite}
+.br .wm{font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-.03em;opacity:0;animation:br-wm 8s infinite}
+.br .sw{right:6%;width:36%;height:52px;display:flex;align-items:center;gap:12px;padding:0 10px;opacity:0;transform:translateY(-16px)}
+.br .sw b{width:32px;height:32px;border-radius:8px;flex:none;border:1px solid #3A3632}
+.br .s1{top:28px;animation:br-sw 8s .0s infinite}.br .s2{top:88px;animation:br-sw 8s .2s infinite}.br .s3{top:148px;animation:br-sw 8s .4s infinite}.br .s4{top:208px;animation:br-sw 8s .6s infinite}
+.br .type{left:6%;top:304px;width:50%;height:108px;display:flex;align-items:center;gap:18px;padding:0 20px;opacity:0;animation:br-ty 8s infinite}
+.br .type span{font:700 54px/1 'Space Grotesk',sans-serif;color:#FF8A4C}
+.br .bcard{right:6%;width:36%;top:282px;height:130px;border-radius:14px;background:#F2F0EC;color:#121110;padding:16px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(170px);animation:br-card 8s infinite}
+.br .bcard i{width:26px;height:26px;border-radius:50%;background:#F4620D;display:block}.br .bcard .gl{background:#C9C4BB;height:7px}
+@keyframes br-m1{0%,6%{transform:scale(0)}14%{transform:scale(1.1)}18%,92%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes br-m2{0%,16%{opacity:0;transform:translateX(40px) rotate(45deg)}26%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes br-wm{0%,28%{opacity:0;transform:translateY(8px)}36%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes br-sw{0%,38%{opacity:0;transform:translateY(-16px)}44%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes br-ty{0%,52%{opacity:0}58%,92%{opacity:1}100%{opacity:0}}
+@keyframes br-card{0%,62%{transform:translateY(170px)}70%,92%{transform:none}100%{transform:translateY(170px)}}
+/* 6 video: preview, captions, clips snap, playhead */
+.vd .pv{left:6%;right:6%;top:24px;height:214px;background:#0B0A09;overflow:hidden}
+.vd .sun{position:absolute;left:22%;top:34px;width:88px;height:88px;border-radius:50%;background:#F4620D}
+.vd .hill{position:absolute;left:0;right:0;bottom:0;height:80px;background:#26231F;clip-path:polygon(0 50%,25% 15%,50% 55%,75% 20%,100% 45%,100% 100%,0 100%)}
+.vd .cap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:6px 12px;border-radius:6px;background:rgba(0,0,0,.75);font:600 13px 'Space Grotesk',sans-serif;white-space:nowrap;opacity:0;animation:vd-cap 8s infinite}
+.vd .tc{position:absolute;right:12px;top:10px;font:600 11px 'Space Grotesk',sans-serif;color:#B3ADA4}
+.vd .tl{left:6%;right:6%;top:252px;height:164px;padding:12px 14px}
+.vd .ruler{height:14px;background:repeating-linear-gradient(90deg,#3A3632 0 1px,transparent 1px 24px);margin-bottom:10px}
+.vd .trk{position:relative;height:34px;margin-bottom:8px;border-radius:6px;background:#1A1816}
+.vd .clip{position:absolute;top:3px;bottom:3px;border-radius:5px;opacity:0;transform:translateX(30px)}
+.vd .k1{left:1%;width:30%;background:#F4620D;animation:vd-clip 8s .0s infinite}.vd .k2{left:32%;width:26%;background:#C9490A;animation:vd-clip 8s .3s infinite}.vd .k3{left:59%;width:39%;background:#FF8A4C;animation:vd-clip 8s .6s infinite}
+.vd .k4{left:10%;width:40%;background:#F2F0EC;animation:vd-clip 8s 1.6s infinite}
+.vd .wave{position:absolute;inset:6px 8px;display:flex;align-items:center;gap:3px}.vd .wave i{flex:1;background:#6E6860;border-radius:2px}
+.vd .ph{position:absolute;top:8px;bottom:8px;width:2px;background:#F4620D;left:6%;z-index:3;animation:vd-ph 8s linear infinite}
+.vd .ph:before{content:"";position:absolute;top:-2px;left:-5px;width:12px;height:12px;border-radius:3px;background:#F4620D}
+@keyframes vd-clip{0%,4%{opacity:0;transform:translateX(30px)}12%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes vd-cap{0%,30%{opacity:0}36%,92%{opacity:1}100%{opacity:0}}
+@keyframes vd-ph{0%{left:7%}100%{left:93%}}
+/* 7 email: new email lands, opened, clicked */
+.em .box{left:6%;width:56%;top:28px;bottom:28px;padding:14px 0;overflow:hidden}
+.em .hd{display:flex;justify-content:space-between;padding:0 16px 10px;border-bottom:1px solid #2C2925}
+.em .list{animation:em-list 8s infinite}
+.em .it{height:56px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #2C2925}
+.em .it b{width:28px;height:28px;border-radius:50%;background:#2C2925;flex:none}.em .it div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.em .new{animation:em-new 8s infinite}.em .new b{background:#F4620D}
+.em .dot{width:8px;height:8px;border-radius:50%;background:#F4620D;flex:none;animation:em-dot 8s infinite}
+.em .st{right:6%;width:30%;height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;opacity:0;transform:scale(.8)}
+.em .st i{width:24px;height:24px;border-radius:50%;background:#F4620D;color:#121110;display:flex;align-items:center;justify-content:center;font:700 12px 'Space Grotesk',sans-serif;font-style:normal;flex:none}
+.em .t1{top:28px;animation:em-s1 8s infinite}.em .t2{top:96px;animation:em-s2 8s infinite}.em .t3{top:164px;animation:em-s3 8s infinite}
+.em .prev{right:6%;width:30%;top:240px;height:172px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.em .cta{left:14px;right:14px;bottom:14px;height:36px;background:#F4620D;color:#121110;animation:ec-chk 8s infinite}
+.em .gcur{animation:em-cur 8s infinite}.em .r2{left:79%;top:374px;animation:g-r2 8s infinite}
+@keyframes em-list{0%,8%{transform:translateY(-56px)}16%,92%{transform:none}100%{transform:translateY(-56px)}}
+@keyframes em-new{0%,30%{background:transparent}34%,92%{background:#2A1A10}100%{background:transparent}}
+@keyframes em-dot{0%,32%{opacity:1}36%,100%{opacity:0}}
+@keyframes em-s1{0%,16%{opacity:0;transform:scale(.8)}22%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes em-s2{0%,34%{opacity:0;transform:scale(.8)}40%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes em-s3{0%,58%{opacity:0;transform:scale(.8)}64%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes em-cur{0%{left:60%;top:430px;opacity:0}30%{opacity:0}36%{opacity:1}50%,92%{left:79%;top:374px;opacity:1}100%{left:79%;top:374px;opacity:0}}
+/* 8 automation: flow runs node by node */
+.au .flow{position:absolute;left:50%;top:22px;width:min(380px,86%);transform:translateX(-50%);height:396px}
+.au .line{position:absolute;left:31px;top:40px;bottom:40px;width:2px;background:#2C2925}
+.au .run{position:absolute;left:25px;width:14px;height:14px;border-radius:50%;background:#F4620D;box-shadow:0 0 0 6px rgba(244,98,13,.2);animation:au-run 8s infinite;z-index:1}
+.au .nd{position:absolute;left:0;right:0;height:72px;display:flex;align-items:center;gap:14px;padding:0 14px;z-index:2;transition:none}
+.au .nd b{width:36px;height:36px;border-radius:10px;background:#2A1A10;color:#FF8A4C;display:flex;align-items:center;justify-content:center;flex:none}
+.au .nd div{flex:1}.au .nd .gtx{display:block;margin-bottom:3px;white-space:normal}
+.au .ok{width:24px;height:24px;border-radius:50%;background:#F4620D;color:#121110;display:flex;align-items:center;justify-content:center;font:700 12px 'Space Grotesk',sans-serif;transform:scale(0)}
+.au .n1{top:0;animation:au-n1 8s infinite}.au .n2{top:108px;animation:au-n2 8s infinite}.au .n3{top:216px;animation:au-n3 8s infinite}.au .n4{top:324px;animation:au-n4 8s infinite}
+.au .n1 .ok{animation:au-k1 8s infinite}.au .n2 .ok{animation:au-k2 8s infinite}.au .n3 .ok{animation:au-k3 8s infinite}.au .n4 .ok{animation:au-k4 8s infinite}
+@keyframes au-run{0%{top:29px;opacity:0}6%{opacity:1}16%{top:29px}26%,40%{top:137px}50%,64%{top:245px}74%,92%{top:353px;opacity:1}100%{top:353px;opacity:0}}
+@keyframes au-n1{0%,6%{border-color:#2C2925}10%,92%{border-color:#F4620D}100%{border-color:#2C2925}}
+@keyframes au-n2{0%,26%{border-color:#2C2925}30%,92%{border-color:#F4620D}100%{border-color:#2C2925}}
+@keyframes au-n3{0%,50%{border-color:#2C2925}54%,92%{border-color:#F4620D}100%{border-color:#2C2925}}
+@keyframes au-n4{0%,74%{border-color:#2C2925}78%,92%{border-color:#F4620D}100%{border-color:#2C2925}}
+@keyframes au-k1{0%,8%{transform:scale(0)}12%,92%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes au-k2{0%,28%{transform:scale(0)}32%,92%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes au-k3{0%,52%{transform:scale(0)}56%,92%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes au-k4{0%,76%{transform:scale(0)}80%,92%{transform:scale(1)}100%{transform:scale(0)}}
+@media(prefers-reduced-motion:reduce){.gv *,.gv *:before,.gv *:after{animation:none!important}.dm .fld span{width:55%}.seo .q{width:24ch}.seo .cite,.au .ok,.br .m1{transform:none}.br .m2,.br .wm,.br .sw,.br .type,.vd .clip,.vd .cap,.so .cm,.em .st{opacity:1;transform:none}.br .bcard,.em .list{transform:none}}
+.mk4{background:#121110;color:#F2F0EC;padding-block:clamp(3rem,6vw,5.5rem);border-top:1px solid #2C2925;color-scheme:dark;font-family:Inter,sans-serif}
+.mk4-in{max-width:1180px;margin:0 auto;padding-inline:clamp(18px,5vw,64px)}
+.mk4-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:clamp(3rem,6vw,5rem)}
+.mk4-nav a{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:0 1rem;border-radius:999px;border:1px solid #3A3632;color:#D9D4CC;text-decoration:none;font:600 .85rem 'Space Grotesk',sans-serif;transition:border-color .2s,color .2s}
+.mk4-nav a span{color:#FF8A4C;font-size:.75rem}.mk4-nav a:hover{border-color:#F4620D;color:#fff}
+.mk4-list{display:flex;flex-direction:column;gap:clamp(4rem,8vw,6.5rem)}
+.mk4-row{display:flex;flex-wrap:wrap;flex-direction:row-reverse;gap:3.5rem;align-items:center;scroll-margin-top:92px}
+.mk4-row.rev{flex-direction:row}
+.mk4-row>.gv{flex:1 1 440px;min-width:0}
+.mk4-txt{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:1rem}
+.mk4-num{font:600 .8rem 'Space Grotesk',sans-serif;letter-spacing:.12em;color:#FF8A4C}
+.mk4 h2{margin:0;color:#F2F0EC;font:700 clamp(2.1rem,4vw,3rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.035em}
+.mk4 h3{margin:0;color:#D9D4CC;font:500 clamp(1.05rem,1.8vw,1.25rem)/1.35 'Space Grotesk',sans-serif}
+.mk4-txt p{margin:0;color:#B3ADA4;font-size:1rem;line-height:1.65}
+.mk4-chips{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.mk4-chips li{font-size:.82rem;padding:.45rem .8rem;border-radius:999px;border:1px solid #3A3632;color:#E6E1D9}
+.mk4-txt .mk4-goal{padding-top:1rem;border-top:1px solid #2C2925;color:#F2F0EC;font:600 1.12rem/1.4 'Space Grotesk',sans-serif}
+.mk4-goal span{color:#FF8A4C}
+.mk4-cta{align-self:flex-start;display:inline-flex;align-items:center;min-height:52px;padding:0 1.5rem;border-radius:999px;background:#F4620D;color:#fff;font:600 .95rem 'Space Grotesk',sans-serif;text-decoration:none;transition:transform .15s}
+.mk4-cta:hover{transform:translateY(-2px);color:#fff}
+@media(max-width:560px){.mk4-row{gap:2rem}.mk4-cta{width:100%;justify-content:center}}
 </style>
 </head>
 <body data-page="marketing">
@@ -181,112 +351,74 @@
   </div>
 </section>
 
-<div id="services">
-<section class="service" id="digital-marketing">
-  <div class="wrap service-grid reveal">
-    <div class="num">01</div>
-    <div>
-      <h2>Digital Marketing</h2>
-      <h3>Turn attention into measurable business opportunities.</h3>
-      <p>Your customers are already searching, comparing, scrolling, and researching online. The challenge is reaching them at the right moment and giving them a clear reason to choose you.</p><p>We create and manage digital marketing campaigns around your actual business goals — whether that means more qualified leads, enquiries, bookings, sales, or brand visibility.</p>
-      <ul><li>Digital marketing strategy</li><li>Campaign planning and management</li><li>Lead generation campaigns</li><li>Conversion-focused landing pages</li><li>Paid search and paid social campaigns</li><li>Audience research</li><li>Content strategy</li><li>Conversion rate optimisation</li><li>Marketing analytics and reporting</li><li>Campaign performance improvement</li></ul>
-      <div class="goal"><strong>The goal:</strong> Less random marketing activity. More measurable opportunities.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="seo">
-  <div class="wrap service-grid reveal">
-    <div class="num">02</div>
-    <div>
-      <h2>SEO &amp; AI Search</h2>
-      <h3>Get discovered where your customers are looking.</h3>
-      <p>Search is changing. People still use Google, but they are also asking ChatGPT, Google AI Overviews, Gemini, Perplexity, and other AI-powered systems for recommendations and answers.</p><p>We combine technical SEO, content, local search, authority building, and AI-search optimisation to improve how your business is found and understood.</p>
-      <ul><li>Technical SEO</li><li>On-page SEO</li><li>Local SEO</li><li>Keyword and search-intent research</li><li>Content strategy</li><li>Internal linking</li><li>Structured data</li><li>Google Business Profile optimisation</li><li>AI search optimisation</li><li>AEO / answer engine optimisation</li><li>GEO / generative engine optimisation</li><li>SEO audits</li><li>Search performance reporting</li></ul>
-      <div class="goal"><strong>The goal:</strong> Build sustainable search visibility that can bring the right people to your business.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="ecommerce">
-  <div class="wrap service-grid reveal">
-    <div class="num">03</div>
-    <div>
-      <h2>eCommerce Marketing</h2>
-      <h3>More than traffic. More customers and more revenue.</h3>
-      <p>Getting people to an online store is only part of the job. We work across your store and marketing channels to create a better path from discovery to purchase.</p>
-      <ul><li>eCommerce SEO</li><li>Shopify marketing</li><li>WooCommerce marketing</li><li>Product page optimisation</li><li>Category page optimisation</li><li>Product-feed strategy</li><li>Conversion optimisation</li><li>Content and merchandising</li><li>Email campaigns</li><li>Retention marketing</li><li>Social media campaigns</li><li>Performance marketing</li><li>Analytics and revenue tracking</li></ul>
-      <div class="goal"><strong>The goal:</strong> Turn your online store into a stronger acquisition and revenue channel.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="social">
-  <div class="wrap service-grid reveal">
-    <div class="num">04</div>
-    <div>
-      <h2>Social Media</h2>
-      <h3>Give your brand something worth following.</h3>
-      <p>Social media should not become a weekly exercise in posting whatever happens to be on the content calendar. Your content should have a purpose.</p>
-      <ul><li>Social media strategy</li><li>Content planning</li><li>Social media management</li><li>Post and carousel design</li><li>Short-form content</li><li>Community engagement</li><li>Content calendars</li><li>Platform-specific campaigns</li><li>Social advertising</li><li>Performance reporting</li></ul>
-      <div class="goal"><strong>The goal:</strong> Build recognition, engagement, and a stronger relationship with your audience.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="branding">
-  <div class="wrap service-grid reveal">
-    <div class="num">05</div>
-    <div>
-      <h2>Branding &amp; Design</h2>
-      <h3>Make your business look like the business you want to become.</h3>
-      <p>Your logo matters, but branding goes much further than a logo. We help businesses create brands that are clear, credible, and consistent across digital touchpoints.</p>
-      <ul><li>Brand identity</li><li>Logo design</li><li>Brand guidelines</li><li>Visual systems</li><li>Marketing materials</li><li>Social media design</li><li>Website visual direction</li><li>Presentation design</li><li>Ad creatives</li><li>Campaign graphics</li><li>UI / visual design</li></ul>
-      <div class="goal"><strong>The goal:</strong> Make your business easier to recognise, understand, and remember.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="video">
-  <div class="wrap service-grid reveal">
-    <div class="num">06</div>
-    <div>
-      <h2>Video Editing</h2>
-      <h3>Turn raw footage into content people want to watch.</h3>
-      <p>We edit videos for businesses that need content for websites, social platforms, advertising, campaigns, presentations, and other digital channels.</p>
-      <ul><li>Short-form video editing</li><li>Reels and Shorts</li><li>Social media videos</li><li>Promotional videos</li><li>Video ads</li><li>YouTube editing</li><li>Motion graphics</li><li>Captions and subtitles</li><li>Product videos</li><li>Business presentations</li><li>Repurposing long-form content</li></ul>
-      <div class="goal"><strong>The goal:</strong> Create video content that communicates quickly and gives your audience a reason to keep watching.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="email">
-  <div class="wrap service-grid reveal">
-    <div class="num">07</div>
-    <div>
-      <h2>Email Marketing</h2>
-      <h3>Stay connected after the first click.</h3>
-      <p>Email gives businesses a direct way to educate prospects, follow up, promote products, bring previous customers back, and build long-term relationships.</p>
-      <ul><li>Email marketing strategy</li><li>Newsletter campaigns</li><li>Lead-nurturing sequences</li><li>Welcome emails</li><li>Promotional campaigns</li><li>Customer retention campaigns</li><li>Abandoned-cart emails</li><li>Segmentation</li><li>Email copywriting</li><li>Campaign design</li><li>Performance tracking</li></ul>
-      <div class="goal"><strong>The goal:</strong> Turn your existing audience and customer base into a stronger long-term marketing asset.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-<section class="service" id="automation">
-  <div class="wrap service-grid reveal">
-    <div class="num">08</div>
-    <div>
-      <h2>Marketing Automation</h2>
-      <h3>Let your marketing system handle the repetitive work.</h3>
-      <p>We help businesses connect their marketing processes so routine work happens automatically while your team focuses on higher-value work.</p>
-      <ul><li>Lead capture automation</li><li>Email automation</li><li>Lead nurturing</li><li>CRM workflows</li><li>Customer follow-ups</li><li>Form-to-email workflows</li><li>Marketing integrations</li><li>Reporting automation</li><li>Customer segmentation</li><li>Campaign triggers</li><li>Workflow optimisation</li></ul>
-      <div class="goal"><strong>The goal:</strong> A marketing operation that keeps working even when your team is focused elsewhere.</div>
-      <a class="svc-more" href="#contact">Get a free consultation →</a>
-    </div>
-  </div>
-</section>
-</div>
+<div id="services" class="mk4"><div class="mk4-in">
+<nav class="mk4-nav" aria-label="Marketing services"><a href="#digital-marketing"><span>01</span>Digital Marketing</a><a href="#seo"><span>02</span>SEO &amp; AI Search</a><a href="#ecommerce"><span>03</span>eCommerce Marketing</a><a href="#social"><span>04</span>Social Media</a><a href="#branding"><span>05</span>Branding &amp; Design</a><a href="#video"><span>06</span>Video Editing</a><a href="#email"><span>07</span>Email Marketing</a><a href="#automation"><span>08</span>Marketing Automation</a></nav>
+<div class="mk4-list">
+<article class="mk4-row" id="digital-marketing">
+<div class="gv dm" role="img" aria-label="An ad is clicked, the enquiry form is filled in and a new lead arrives">
+<div class="gp ad"><div style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:50%;background:#F4620D;flex:none"></span><div style="display:flex;flex-direction:column;gap:5px"><span class="gtx">yourbrand</span><span class="gs">Sponsored</span></div></div><div class="img"></div><div style="margin-top:10px"><span class="gl" style="width:70%"></span></div><span class="gbtn lm">Learn more</span></div>
+<div class="gp form"><span class="gtx">Book a free call</span><div class="fld f1"><span></span></div><div class="fld f2"><span></span></div><div class="sub">Send enquiry</div></div>
+<span class="grip r1"></span><span class="grip r2"></span><svg class="gcur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#F2F0EC" stroke="#121110" stroke-width="1.5" stroke-linejoin="round"></path></svg><div class="gtoast"><i>+</i><div><b>New lead</b><small>Free call booked</small></div></div></div>
+<div class="mk4-txt"><span class="mk4-num">01 / 08</span><h2>Digital Marketing</h2><h3>Turn attention into measurable business opportunities.</h3><p>Your customers are already searching, comparing, scrolling, and researching online. The challenge is reaching them at the right moment and giving them a clear reason to choose you.</p><p>We create and manage digital marketing campaigns around your actual business goals — whether that means more qualified leads, enquiries, bookings, sales, or brand visibility.</p><ul class="mk4-chips"><li>Digital marketing strategy</li><li>Campaign planning and management</li><li>Lead generation campaigns</li><li>Conversion-focused landing pages</li><li>Paid search and paid social campaigns</li><li>Audience research</li><li>Content strategy</li><li>Conversion rate optimisation</li><li>Marketing analytics and reporting</li><li>Campaign performance improvement</li></ul><p class="mk4-goal"><span>The goal:</span> Less random marketing activity. More measurable opportunities.</p><a class="mk4-cta" href="#contact">Get a free consultation →</a></div>
+</article>
+<article class="mk4-row rev" id="seo">
+<div class="gv seo" role="img" aria-label="Your site climbs to the top search result and is cited in an AI answer">
+<div class="gp bar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-4-4"></path></svg><span class="q">marketing agency near me</span></div>
+<div class="gp res a"><span class="rk">1</span><b></b><div><span class="gl" style="width:62%"></span><span class="gl" style="width:34%"></span></div></div>
+<div class="gp res b"><span class="rk">2</span><b></b><div><span class="gl" style="width:54%"></span><span class="gl" style="width:40%"></span></div></div>
+<div class="gp res me"><span class="rk">3</span><b></b><div><span class="gtx">yourbrand.com — Marketing that grows</span><span class="gl" style="width:38%;background:#6E4A33"></span></div></div>
+<div class="gp ai"><span class="gs">✦ AI OVERVIEW</span><div style="margin-top:12px;display:flex;flex-direction:column;gap:8px"><span class="gl" style="width:92%"></span><span class="gl" style="width:76%"></span></div><span class="cite">Source: yourbrand.com</span></div></div>
+<div class="mk4-txt"><span class="mk4-num">02 / 08</span><h2>SEO &amp; AI Search</h2><h3>Get discovered where your customers are looking.</h3><p>Search is changing. People still use Google, but they are also asking ChatGPT, Google AI Overviews, Gemini, Perplexity, and other AI-powered systems for recommendations and answers.</p><p>We combine technical SEO, content, local search, authority building, and AI-search optimisation to improve how your business is found and understood.</p><ul class="mk4-chips"><li>Technical SEO</li><li>On-page SEO</li><li>Local SEO</li><li>Keyword and search-intent research</li><li>Content strategy</li><li>Internal linking</li><li>Structured data</li><li>Google Business Profile optimisation</li><li>AI search optimisation</li><li>AEO / answer engine optimisation</li><li>GEO / generative engine optimisation</li><li>SEO audits</li><li>Search performance reporting</li></ul><p class="mk4-goal"><span>The goal:</span> Build sustainable search visibility that can bring the right people to your business.</p><a class="mk4-cta" href="#contact">Get a free consultation →</a></div>
+</article>
+<article class="mk4-row" id="ecommerce">
+<div class="gv ec" role="img" aria-label="A product is added to the cart and the order is confirmed">
+<div class="gp prod"><div class="pim"></div><div style="margin-top:14px;display:flex;flex-direction:column;gap:8px"><span class="gtx">Signature bottle</span><span class="gl" style="width:36%"></span></div><span class="gbtn add">Add to cart</span></div>
+<div class="gp cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2M10 20h.01M17 20h.01"></path></svg><span class="badge"><span>2<br>3</span></span></div>
+<span class="fly"></span>
+<div class="gp sum"><span class="gs">YOUR CART</span><div class="row"><b></b><div><span class="gl" style="width:70%"></span><span class="gl" style="width:40%"></span></div></div><div class="row"><b></b><div><span class="gl" style="width:60%"></span><span class="gl" style="width:30%"></span></div></div><span class="gbtn chk">Checkout</span></div>
+<span class="grip r1"></span><span class="grip r2"></span><svg class="gcur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#F2F0EC" stroke="#121110" stroke-width="1.5" stroke-linejoin="round"></path></svg><div class="gtoast"><i>✓</i><div><b>Order confirmed</b><small>Paid · shipping today</small></div></div></div>
+<div class="mk4-txt"><span class="mk4-num">03 / 08</span><h2>eCommerce Marketing</h2><h3>More than traffic. More customers and more revenue.</h3><p>Getting people to an online store is only part of the job. We work across your store and marketing channels to create a better path from discovery to purchase.</p><ul class="mk4-chips"><li>eCommerce SEO</li><li>Shopify marketing</li><li>WooCommerce marketing</li><li>Product page optimisation</li><li>Category page optimisation</li><li>Product-feed strategy</li><li>Conversion optimisation</li><li>Content and merchandising</li><li>Email campaigns</li><li>Retention marketing</li><li>Social media campaigns</li><li>Performance marketing</li><li>Analytics and revenue tracking</li></ul><p class="mk4-goal"><span>The goal:</span> Turn your online store into a stronger acquisition and revenue channel.</p><a class="mk4-cta" href="#contact">Get a free consultation →</a></div>
+</article>
+<article class="mk4-row rev" id="social">
+<div class="gv so" role="img" aria-label="A post gets liked, likes climb and comments arrive">
+<div class="gp post"><div class="hd"><span class="av"></span><div style="display:flex;flex-direction:column;gap:4px"><span class="gtx">yourbrand</span><span class="gs">2h</span></div></div><div class="pic"></div>
+<div class="act"><svg class="heart" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 5 6.5 5c2 0 3.4 1.1 4.2 2.4C11.4 6.1 12.9 5 14.9 5c3.3 0 5.5 3.3 4 6.8C18 16 12 21 12 21z"></path></svg>
+<svg class="fh" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 5 6.5 5c2 0 3.4 1.1 4.2 2.4C11.4 6.1 12.9 5 14.9 5c3.3 0 5.5 3.3 4 6.8C18 16 12 21 12 21z"></path></svg><svg class="fh fh2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 5 6.5 5c2 0 3.4 1.1 4.2 2.4C11.4 6.1 12.9 5 14.9 5c3.3 0 5.5 3.3 4 6.8C18 16 12 21 12 21z"></path></svg><svg class="fh fh3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 5 6.5 5c2 0 3.4 1.1 4.2 2.4C11.4 6.1 12.9 5 14.9 5c3.3 0 5.5 3.3 4 6.8C18 16 12 21 12 21z"></path></svg>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"></path></svg></div>
+<div class="likes"><div><span>1.2k likes</span><span>1.3k likes</span><span>1.4k likes</span></div></div>
+<div><span class="cm c1">Love this!</span></div><div><span class="cm c2">Where can I book?</span></div></div></div>
+<div class="mk4-txt"><span class="mk4-num">04 / 08</span><h2>Social Media</h2><h3>Give your brand something worth following.</h3><p>Social media should not become a weekly exercise in posting whatever happens to be on the content calendar. Your content should have a purpose.</p><ul class="mk4-chips"><li>Social media strategy</li><li>Content planning</li><li>Social media management</li><li>Post and carousel design</li><li>Short-form content</li><li>Community engagement</li><li>Content calendars</li><li>Platform-specific campaigns</li><li>Social advertising</li><li>Performance reporting</li></ul><p class="mk4-goal"><span>The goal:</span> Build recognition, engagement, and a stronger relationship with your audience.</p><a class="mk4-cta" href="#contact">Get a free consultation →</a></div>
+</article>
+<article class="mk4-row" id="branding">
+<div class="gv br" role="img" aria-label="A logo assembles, the colour palette and type appear and a business card slides in">
+<div class="gp stage"><div class="mark"><span class="m1"></span><span class="m2"></span></div><span class="wm">yourbrand</span></div>
+<div class="gp sw s1"><b style="background:#F4620D"></b><span class="gs">#F4620D · Primary</span></div>
+<div class="gp sw s2"><b style="background:#121110"></b><span class="gs">#121110 · Ink</span></div>
+<div class="gp sw s3"><b style="background:#F2F0EC"></b><span class="gs">#F2F0EC · Paper</span></div>
+<div class="gp sw s4"><b style="background:#8C867D"></b><span class="gs">#8C867D · Stone</span></div>
+<div class="gp type"><span>Aa</span><div style="display:flex;flex-direction:column;gap:6px"><span class="gtx">Space Grotesk</span><span class="gs">Headings · Inter body</span></div></div>
+<div class="bcard"><i></i><div style="display:flex;flex-direction:column;gap:6px"><span class="gl" style="width:60%;background:#121110"></span><span class="gl" style="width:40%;background:#C9C4BB"></span></div></div></div>
+<div class="mk4-txt"><span class="mk4-num">05 / 08</span><h2>Branding &amp; Design</h2><h3>Make your business look like the business you want to become.</h3><p>Your logo matters, but branding goes much further than a logo. We help businesses create brands that are clear, credible, and consistent across digital touchpoints.</p><ul class="mk4-chips"><li>Brand identity</li><li>Logo design</li><li>Brand guidelines</li><li>Visual systems</li><li>Marketing materials</li><li>Social media design</li><li>Website visual direction</li><li>Presentation design</li><li>Ad creatives</li><li>Campaign graphics</li><li>UI / visual design</li></ul><p class="mk4-goal"><span>The goal:</span> Make your business easier to recognise, understand, and remember.</p><a class="mk4-cta" href="#contact">Get a free consultation →</a></div>
+</article>
+<article class="mk4-row rev" id="video">
+<div class="gv vd" role="img" aria-label="Clips snap onto a video timeline, captions appear and the playhead runs">
+<div class="gp pv"><span class="sun"></span><span class="hill"></span><span class="cap">Turn raw footage into content</span><span class="tc">00:12 / 00:30</span></div>
+<div class="gp tl"><div class="ruler"></div><div class="trk"><span class="clip k1"></span><span class="clip k2"></span><span class="clip k3"></span></div><div class="trk"><span class="clip k4"></span></div><div class="trk"><div class="wave"><i style="height:50%"></i><i style="height:58%"></i><i style="height:33%"></i><i style="height:70%"></i><i style="height:81%"></i><i style="height:39%"></i><i style="height:31%"></i><i style="height:28%"></i><i style="height:22%"></i><i style="height:71%"></i><i style="height:90%"></i><i style="height:57%"></i><i style="height:27%"></i><i style="height:48%"></i><i style="height:86%"></i><i style="height:88%"></i><i style="height:66%"></i><i style="height:55%"></i><i style="height:42%"></i><i style="height:33%"></i><i style="height:53%"></i><i style="height:47%"></i><i style="height:23%"></i><i style="height:53%"></i><i style="height:54%"></i><i style="height:44%"></i><i style="height:41%"></i><i style="height:59%"></i><i style="height:57%"></i><i style="height:100%"></i><i style="height:67%"></i><i style="height:31%"></i><i style="height:97%"></i><i style="height:63%"></i><i style="height:69%"></i><i style="height:84%"></i><i style="height:51%"></i><i style="height:42%"></i><i style="height:51%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:31%"></i><i style="height:90%"></i><i style="height:58%"></i><i style="height:20%"></i><i style="height:57%"></i><i style="height:93%"></i><i style="height:59%"></i></div></div><span class="ph"></span></div></div>
+<div class="mk4-txt"><span class="mk4-num">06 / 08</span><h2>Video Editing</h2><h3>Turn raw footage into content people want to watch.</h3><p>We edit videos for businesses that need content for websites, social platforms, advertising, campaigns, presentations, and other digital channels.</p><ul class="mk4-chips"><li>Short-form video editing</li><li>Reels and Shorts</li><li>Social media videos</li><li>Promotional videos</li><li>Video ads</li><li>YouTube editing</li><li>Motion graphics</li><li>Captions and subtitles</li><li>Product videos</li><li>Business presentations</li><li>Repurposing long-form content</li></ul><p class="mk4-goal"><span>The goal:</span> Create video content that communicates quickly and gives your audience a reason to keep watching.</p><a class="mk4-cta" href="#contact">Get a free consultation →</a></div>
+</article>
+<article class="mk4-row" id="email">
+<div class="gv em" role="img" aria-label="A campaign email lands in the inbox, is opened and clicked">
+<div class="gp box"><div class="hd"><span class="gtx">Inbox</span><span class="gs">PRIMARY</span></div><div style="overflow:hidden"><div class="list"><div class="it new"><b></b><div><span class="gtx">yourbrand</span><span class="gs" style="color:#B3ADA4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Your welcome offer is inside</span></div><span class="dot"></span></div><div class="it"><b></b><div><span class="gl" style="width:50%"></span><span class="gl" style="width:80%"></span></div></div><div class="it"><b></b><div><span class="gl" style="width:40%"></span><span class="gl" style="width:70%"></span></div></div><div class="it"><b></b><div><span class="gl" style="width:56%"></span><span class="gl" style="width:64%"></span></div></div><div class="it"><b></b><div><span class="gl" style="width:44%"></span><span class="gl" style="width:76%"></span></div></div></div></div></div>
+<div class="gp st t1"><i>✓</i><span class="gtx">Delivered</span></div><div class="gp st t2"><i>✓</i><span class="gtx">Opened</span></div><div class="gp st t3"><i>✓</i><span class="gtx">Clicked</span></div>
+<div class="gp prev"><span class="gs">PREVIEW</span><span class="gl" style="width:80%"></span><span class="gl" style="width:60%"></span><span class="gbtn cta">Claim offer</span></div>
+<span class="grip r2"></span><svg class="gcur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#F2F0EC" stroke="#121110" stroke-width="1.5" stroke-linejoin="round"></path></svg></div>
+<div class="mk4-txt"><span class="mk4-num">07 / 08</span><h2>Email Marketing</h2><h3>Stay connected after the first click.</h3><p>Email gives businesses a direct way to educate prospects, follow up, promote products, bring previous customers back, and build long-term relationships.</p><ul class="mk4-chips"><li>Email marketing strategy</li><li>Newsletter campaigns</li><li>Lead-nurturing sequences</li><li>Welcome emails</li><li>Promotional campaigns</li><li>Customer retention campaigns</li><li>Abandoned-cart emails</li><li>Segmentation</li><li>Email copywriting</li><li>Campaign design</li><li>Performance tracking</li></ul><p class="mk4-goal"><span>The goal:</span> Turn your existing audience and customer base into a stronger long-term marketing asset.</p><a class="mk4-cta" href="#contact">Get a free consultation →</a></div>
+</article>
+<article class="mk4-row rev" id="automation">
+<div class="gv au" role="img" aria-label="An automation runs step by step: form, email, wait, CRM"><div class="flow"><span class="line"></span><span class="run"></span><div class="gp nd n1"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM8 10h8M8 14h5"></path></svg></b><div><span class="gtx">Form submitted</span><span class="gs">Trigger</span></div><span class="ok">✓</span></div><div class="gp nd n2"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"></path></svg></b><div><span class="gtx">Send welcome email</span><span class="gs">Email</span></div><span class="ok">✓</span></div><div class="gp nd n3"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18"></path></svg></b><div><span class="gtx">Wait 2 days</span><span class="gs">Delay</span></div><span class="ok">✓</span></div><div class="gp nd n4"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0M4 20c1.5-3 4.5-5 8-5s6.5 2 8 5"></path></svg></b><div><span class="gtx">Add to CRM & notify sales</span><span class="gs">Action</span></div><span class="ok">✓</span></div></div></div>
+<div class="mk4-txt"><span class="mk4-num">08 / 08</span><h2>Marketing Automation</h2><h3>Let your marketing system handle the repetitive work.</h3><p>We help businesses connect their marketing processes so routine work happens automatically while your team focuses on higher-value work.</p><ul class="mk4-chips"><li>Lead capture automation</li><li>Email automation</li><li>Lead nurturing</li><li>CRM workflows</li><li>Customer follow-ups</li><li>Form-to-email workflows</li><li>Marketing integrations</li><li>Reporting automation</li><li>Customer segmentation</li><li>Campaign triggers</li><li>Workflow optimisation</li></ul><p class="mk4-goal"><span>The goal:</span> A marketing operation that keeps working even when your team is focused elsewhere.</p><a class="mk4-cta" href="#contact">Get a free consultation →</a></div>
+</article>
+</div></div></div>
 
 <section class="connected"><div class="wrap"><span class="eyebrow">ONE BUSINESS. ONE SYSTEM.</span><h2>One Business. One Connected Marketing System.</h2><p>You do not necessarily need all eight services. Sometimes the problem is SEO. Sometimes it is conversion. Sometimes the brand is unclear. Sometimes you are generating leads but losing them during follow-up.</p><div class="points"><div><b>SEO</b><span>Can bring the visitor.</span></div><div><b>Content</b><span>Can build trust.</span></div><div><b>Design</b><span>Can strengthen the brand.</span></div><div><b>Social</b><span>Can create awareness.</span></div><div><b>Email</b><span>Can bring people back.</span></div><div><b>Automation</b><span>Can keep the process moving.</span></div></div><p>We connect the pieces that make sense for your business.</p></div></section>
 
