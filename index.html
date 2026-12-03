@@ -152,33 +152,38 @@ details p{margin-top:.6rem;font-size:.9rem}
   .stat b{font-size:1.5rem}
   }
 
-/* ===== needs selector (pill picker, follows theme) ===== */
-.needs-sec{background:var(--fog)}
+/* ===== needs selector — approved V2 pill picker (light + dark) ===== */
+/* always dark, in light and dark theme */
+.needs-sec,.svc-sec,#outcomes{--ink:#F2F0EC;--paper:#121110;--fog:#1B1918;--line:rgba(242,240,236,.14);--slate:#B0ACA4;--orange-deep:#FF8A4C;color:var(--ink);color-scheme:dark}
+.needs-sec{--n-bg:#121110;--n-card:#1A1816;--n-chip:#26231F;--n-border:#3A3632;--n-strike:#6E6860;--n-sub:#B3ADA4;--n-eyebrow:#FF8A4C;background:var(--n-bg)}
 .needs-sec .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
-.needs-sec .section-head{margin-inline:auto;margin-bottom:0}
-.needs-sec h2 s{color:var(--slate);text-decoration-color:var(--orange);text-decoration-thickness:.08em}
-.needs-sec .section-head p{max-width:560px;margin-inline:auto}
-.need-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:2rem;max-width:960px}
-.need-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 1.15rem 0 .9rem;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.need-btn:hover{border-color:var(--orange)}
-.need-btn svg{width:18px;height:18px;flex:none;color:var(--orange)}
+.needs-sec .section-head{max-width:880px;margin-inline:auto;margin-bottom:0}
+.needs-sec .eyebrow{display:inline-flex;align-items:center;gap:.5rem;color:var(--n-eyebrow);letter-spacing:.12em}
+.needs-sec .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.needs-sec h2{color:var(--ink);font-size:clamp(2.2rem,6vw,4.4rem);line-height:.98;letter-spacing:-.04em;font-weight:700}
+.needs-sec h2 s{color:var(--n-strike);text-decoration-color:var(--orange);text-decoration-thickness:.09em}
+.needs-sec .section-head p{color:var(--n-sub);font-size:1.08rem;max-width:560px;margin-inline:auto;margin-top:1.1rem}
+.need-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:2.4rem;max-width:1000px}
+.need-btn{display:inline-flex;align-items:center;gap:.6rem;min-height:56px;padding:0 1.5rem 0 1.1rem;border-radius:999px;border:1.5px solid var(--n-border);background:transparent;color:var(--ink);font:500 1.02rem/1.2 Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.need-btn:hover{border-color:var(--orange);transform:translateY(-1px)}
+.need-btn svg{width:20px;height:20px;flex:none}
 .need-btn .m-on{display:none}
-.need-btn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
-.need-btn[aria-pressed="true"] svg{color:#fff}
+.need-btn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#121110}
 .need-btn[aria-pressed="true"] .m-on{display:block}
 .need-btn[aria-pressed="true"] .m-off{display:none}
 .need-btn:focus-visible,.svc-trigger:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-.need-bar{width:100%;max-width:960px;margin-top:1.8rem;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:1.2rem 1.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;text-align:left}
-.need-bar-info{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:.6rem}
-.need-count{font-size:.82rem;color:var(--slate)}.need-count b{color:var(--ink);font-family:'Space Grotesk',sans-serif}
-.need-tags{display:flex;flex-wrap:wrap;gap:.45rem}
-.need-tags span{background:var(--fog);border:1px solid var(--line);border-radius:20px;padding:.3rem .75rem;font-size:.78rem;font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--orange)}
-.need-tags .ph{background:none;border:0;padding:0;font-family:inherit;font-weight:400;font-size:.88rem;color:var(--slate)}
+.need-bar{width:100%;max-width:1040px;margin-top:2.6rem;border:1px solid var(--n-border);border-radius:24px;background:var(--n-card);padding:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem;text-align:left}
+.need-bar-info{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:.75rem}
+.need-count{font-size:.85rem;color:var(--n-sub)}.need-count b{color:var(--ink);font-weight:600}
+.need-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.need-tags span{font-size:.88rem;padding:.5rem .75rem;border-radius:10px;background:var(--n-chip);color:var(--ink)}
+.need-tags .ph{background:none;padding:0;color:var(--n-sub)}
+.need-cta{flex:1 1 220px;display:flex;justify-content:center;align-items:center;gap:.5rem;min-height:56px;border-radius:999px;background:var(--orange);color:#121110;font-weight:600;text-decoration:none;transition:transform .15s}
+.need-cta:hover{transform:translateY(-2px)}
+.need-cta svg{width:18px;height:18px}
 .m-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;line-height:1.2;padding:.85rem 1.5rem;border-radius:3px;border:2px solid var(--orange);background:var(--orange);color:#fff;text-decoration:none;transition:transform .12s ease}
 .m-btn:hover{transform:translateY(-2px)}
-.m-btn svg{width:16px;height:16px}
 .m-btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.need-bar .m-btn{flex:1 1 220px}
 
 /* ===== outcomes (six animated growth graphics) ===== */
 .oc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1.2rem}
@@ -247,29 +252,35 @@ details p{margin-top:.6rem;font-size:.9rem}
 @keyframes oc-coin{0%{opacity:0;transform:translateY(-70px)}8%,82%{opacity:1;transform:none}92%,100%{opacity:0;transform:none}}
 @media(max-width:700px){.oc-grid{grid-template-columns:1fr}}
 
-/* ===== services (editorial accordion, follows theme) ===== */
-.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;margin-bottom:2.2rem}
-.svc-head .section-head{margin-bottom:0}
-.svc-head h2 span{color:var(--slate)}
-.svc-acc{border-top:1px solid var(--line)}
-.svc-item{border-bottom:1px solid var(--line);scroll-margin-top:90px}
-.svc-trigger{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;padding:1.4rem 0;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
-.svc-num{flex:none;width:40px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;color:var(--slate)}
-.svc-title{flex:1 1 280px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:600;letter-spacing:-.01em;line-height:1.15;transition:color .2s}
-.svc-tag{flex:0 1 320px;font-size:.9rem;color:var(--slate)}
-.svc-btn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background .2s,border-color .2s,transform .3s}
-.svc-btn svg{width:18px;height:18px}
-.svc-trigger:hover .svc-title{color:var(--orange)}
+/* ===== services — approved V3 editorial accordion (light + dark) ===== */
+.svc-sec{background:var(--s-bg);--s-bg:#121110;--s-card:#1C1A17;--s-line:#2C2925;--s-ring:#3A3632;--s-sub:#B3ADA4;--s-dim:#8C867D;--s-title:#D9D4CC;--s-eyebrow:#FF8A4C;border-top:1px solid #2C2925}
+.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:3rem}
+.svc-head .section-head{max-width:760px;margin-bottom:0}
+.svc-head .eyebrow{color:var(--s-eyebrow);letter-spacing:.12em}
+.svc-head h2{color:var(--ink);font-size:clamp(2.2rem,5.4vw,4rem);line-height:1;letter-spacing:-.04em}
+.svc-head h2 span{color:var(--s-dim)}
+.svc-head>p{margin:0;max-width:340px;color:var(--s-sub);line-height:1.55}
+.svc-acc{border-top:1px solid var(--s-line)}
+.svc-item{border-bottom:1px solid var(--s-line);scroll-margin-top:90px}
+.svc-trigger{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;padding:1.75rem 0;border:0;background:transparent;color:var(--s-title);text-align:left;cursor:pointer;font:inherit}
+.svc-num{flex:none;width:48px;font-family:'Space Grotesk',sans-serif;color:var(--s-dim)}
+.svc-title{flex:1 1 300px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,3.6vw,2.75rem);font-weight:600;letter-spacing:-.03em;line-height:1.05;transition:color .2s}
+.svc-tag{flex:0 1 320px;font-size:.95rem;line-height:1.5;color:var(--s-sub)}
+.svc-btn{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--s-ring);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background .2s,border-color .2s,transform .3s}
+.svc-btn svg{width:20px;height:20px}
+.svc-trigger:hover .svc-title,.svc-item.open .svc-title{color:var(--ink)}
 .svc-trigger:hover .svc-btn{border-color:var(--orange)}
 .svc-item.open .svc-num{color:var(--orange)}
-.svc-item.open .svc-btn{background:var(--orange);border-color:var(--orange);color:#fff;transform:rotate(45deg)}
-.svc-panel{padding:0 0 1.8rem 64px}
+.svc-item.open .svc-btn{background:var(--orange);border-color:var(--orange);color:#121110;transform:rotate(45deg)}
+.svc-panel{padding:0 0 2.25rem 80px}
 .svc-panel[hidden]{display:none}
-.svc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin-bottom:1.3rem}
-.svc-cards div{padding:1.1rem 1.2rem;border-radius:12px;background:var(--fog);border:1px solid var(--line)}
-.svc-cards b{display:block;font-family:'Space Grotesk',sans-serif;font-size:.92rem;color:var(--ink);margin-bottom:.25rem}
-.svc-cards span{font-size:.82rem;color:var(--slate)}
-@media(max-width:700px){.svc-panel{padding-left:0}.svc-num{width:auto}.svc-tag{flex-basis:100%}}
+.svc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.75rem;margin-bottom:1.5rem}
+.svc-cards div{padding:1.35rem;border-radius:16px;background:var(--s-card);border:1px solid var(--s-line)}
+.svc-cards b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin-bottom:.4rem;color:var(--ink)}
+.svc-cards span{font-size:.88rem;line-height:1.5;color:var(--s-sub)}
+.svc-go{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 1.35rem;border-radius:999px;background:var(--orange);color:#121110;font-family:'Space Grotesk',sans-serif;font-weight:600;text-decoration:none;transition:transform .15s}
+.svc-go:hover{transform:translateY(-2px)}
+@media(max-width:700px){.svc-panel{padding-left:0}.svc-num{width:auto}}
 @media(prefers-reduced-motion:reduce){
   .oc-viz *,.oc-viz *::before{animation:none!important}
   .v-traffic .ln{stroke-dashoffset:0}.v-traffic .ar{opacity:.16}
@@ -385,7 +396,7 @@ details p{margin-top:.6rem;font-size:.9rem}
       <div class="section-head reveal">
         <p class="eyebrow">WHAT DOES YOUR BUSINESS NEED?</p>
         <h2>Not every business needs a <s>new website.</s></h2>
-        <p>Select what sounds like you — we'll point to the capabilities that actually help.</p>
+        <p>Tap everything that sounds like you. We'll point to the capabilities that actually move the needle.</p>
       </div>
       <div class="need-pills reveal" id="needGrid" role="group" aria-label="Business needs">
         <button type="button" class="need-btn" aria-pressed="false" data-r="More qualified leads and a stronger acquisition system." data-t="Lead Generation,Digital Marketing,Conversion Optimization"><svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>More qualified leads</button>
@@ -402,25 +413,25 @@ details p{margin-top:.6rem;font-size:.9rem}
           <span class="need-count"><b id="needCount">0 selected</b> · capabilities that fit</span>
           <div class="need-tags" id="needResult"><span class="ph">Nothing yet — pick a goal above.</span></div>
         </div>
-        <a class="m-btn" href="#contact">Show me where to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="need-cta" href="#contact">Show me where to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
 
-  <section id="services">
+  <section id="services" class="svc-sec">
     <div class="wrap">
       <div class="svc-head reveal">
         <div class="section-head">
           <p class="eyebrow">OUR SERVICES</p>
           <h2>One partner.<br><span>Multiple digital capabilities.</span></h2>
         </div>
-        <p style="max-width:340px">Everything we do, laid out — technology, growth, marketing, creative, commerce and automation.</p>
+        <p>Everything we do, laid out — technology, growth, marketing, creative, commerce and automation.</p>
       </div>
       <div class="svc-acc" id="svcGrid"></div>
     </div>
   </section>
 
-  <section id="outcomes" style="background:var(--fog)">
+  <section id="outcomes" style="background:#0E0D0C;border-top:1px solid #2C2925">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">HOW WE CAN CHANGE YOUR BUSINESS</p>
@@ -682,7 +693,7 @@ svcGrid.innerHTML=SERVICES.map((c,i)=>`
     </button>
     <div class="svc-panel" id="${SVC_SLUGS[i]}-panel"${i===0?'':' hidden'}>
       <div class="svc-cards">${c.items.map(([n,d])=>`<div><b>${n}</b><span>${d}</span></div>`).join('')}</div>
-      <a class="m-btn" href="${SVC_LINKS[i]}">Explore ${SVC_LABEL[i]} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="svc-go" href="${SVC_LINKS[i]}">Explore ${SVC_LABEL[i]} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>`).join('');
 const svcOpen=(item)=>{
