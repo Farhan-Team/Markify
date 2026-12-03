@@ -62,16 +62,6 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{margin-top:.6rem;font-size:.9rem}
 .about-visual{background:var(--fog);border-radius:10px;padding:1.6rem}
 .about-visual h4{font-family:'Space Grotesk',sans-serif;font-size:.95rem;margin-bottom:1rem}
-/* needs selector */
-.need-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:1.6rem}
-.need-btn{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.85rem 1rem;font-size:.86rem;cursor:pointer;transition:border-color .15s,background .15s;color:var(--ink)}
-.need-btn:hover{border-color:var(--orange)}
-.need-btn.active{border-color:var(--orange);background:rgba(244,98,13,.08)}
-.need-result{background:var(--fog);border-radius:10px;padding:1.4rem 1.6rem;min-height:88px}
-.need-result .ph{color:var(--slate);font-size:.88rem}
-.need-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-.need-tags span{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:.3rem .75rem;font-size:.78rem;font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--orange)}
-@media(max-width:700px){.need-grid{grid-template-columns:1fr}}
 /* services rail */
 .rail-wrap{position:relative}
 .rail{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;cursor:grab;scrollbar-width:none;scroll-behavior:smooth}
@@ -119,14 +109,6 @@ details p{margin-top:.6rem;font-size:.9rem}
 .pillar-detail{max-width:520px;text-align:center;min-height:70px}
 .pillar-detail h3{font-size:1.1rem;margin-bottom:.4rem;color:var(--orange)}
 @media(prefers-reduced-motion:reduce){.pillar-ring::before{animation:none}}
-.transform{max-width:760px}
-.t-row{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;padding:.9rem 0;border-top:1px solid var(--line)}
-.t-row:first-child{border-top:none}
-.t-from,.t-to{font-family:'Space Grotesk',sans-serif;font-size:.9rem;padding:.6rem 1rem;border-radius:6px}
-.t-from{background:var(--fog);color:var(--slate)}
-.t-to{background:rgba(244,98,13,.1);color:var(--ink);font-weight:600}
-.t-arrow{color:var(--orange);font-size:1.1rem}
-@media(max-width:640px){.t-row{grid-template-columns:1fr;text-align:center}.t-arrow{transform:rotate(90deg)}}
 /* case study */
 .case-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center}
 .case-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -168,9 +150,96 @@ details p{margin-top:.6rem;font-size:.9rem}
   .case-stats{grid-template-columns:1fr 1fr;gap:.7rem}
   .stat{padding:1rem}
   .stat b{font-size:1.5rem}
-  .t-from,.t-to{padding:.55rem .8rem}
-}
+  }
 
+/* ===== needs selector (dark pill picker) ===== */
+.needs-dark{background:#121110;color:#F3F2EF}
+.needs-dark .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+.needs-dark .section-head{max-width:880px;margin-inline:auto;margin-bottom:0}
+.needs-dark .eyebrow{display:inline-flex;align-items:center;gap:.5rem;color:#FF8A4C;letter-spacing:.12em}
+.needs-dark .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.needs-dark h2{color:#F3F2EF;font-size:clamp(2.2rem,6vw,4.4rem);line-height:.98;letter-spacing:-.04em}
+.needs-dark h2 s{color:#6E6860;text-decoration-color:var(--orange);text-decoration-thickness:.09em}
+.needs-dark .section-head p{color:#B3ADA4;font-size:1.08rem;max-width:560px;margin-inline:auto;margin-top:1.1rem}
+.need-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:2.4rem;max-width:1000px}
+.need-btn{display:inline-flex;align-items:center;gap:.6rem;min-height:56px;padding:0 1.5rem 0 1.1rem;border-radius:999px;border:1.5px solid #3A3632;background:transparent;color:#F3F2EF;font:500 1.02rem/1.2 Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.need-btn:hover{border-color:#6E6860;transform:translateY(-1px)}
+.need-btn svg{width:20px;height:20px;flex:none}
+.need-btn .m-on{display:none}
+.need-btn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#121110}
+.need-btn[aria-pressed="true"] .m-on{display:block}
+.need-btn[aria-pressed="true"] .m-off{display:none}
+.need-btn:focus-visible{outline:2px solid #FF8A4C;outline-offset:3px}
+.need-bar{width:100%;max-width:1040px;box-sizing:border-box;margin-top:2.6rem;border:1px solid #2C2925;border-radius:24px;background:#1A1816;padding:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem;text-align:left}
+.need-bar-info{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:.75rem}
+.need-count{font-size:.85rem;color:#B3ADA4}.need-count b{color:#F3F2EF;font-weight:600}
+.need-reason{margin:0;font-size:.95rem;line-height:1.5;color:#D9D4CC}
+.need-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.need-tags span{font-size:.88rem;padding:.5rem .75rem;border-radius:10px;background:#26231F;color:#F3F2EF}
+.need-tags .ph{background:none;padding:0;color:#8C867D}
+.need-cta{flex:1 1 220px;display:flex;justify-content:center;align-items:center;gap:.5rem;min-height:56px;border-radius:999px;background:var(--orange);color:#121110;font-family:'Space Grotesk',sans-serif;font-weight:600;text-decoration:none;transition:transform .15s}
+.need-cta:hover{transform:translateY(-2px)}
+.need-cta svg{width:18px;height:18px}
+
+/* ===== outcomes (before / after toggle) ===== */
+.oc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem 2rem;margin-bottom:2.6rem}
+.oc-head .section-head{margin-bottom:0}
+.oc-head h2{font-size:clamp(2rem,4.6vw,3.5rem);letter-spacing:-.03em;line-height:1.02}
+.oc-toggle{display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.oc-toggle button{min-height:48px;padding:0 1.35rem;border-radius:999px;border:0;background:transparent;color:var(--slate);font:600 .95rem/1 Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.oc-toggle button[aria-pressed="true"][data-view="after"]{background:var(--orange);color:#111}
+.oc-toggle button[aria-pressed="true"][data-view="before"]{background:var(--ink);color:var(--paper)}
+.oc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.oc-card{border-radius:20px;padding:1.75rem;min-height:210px;box-sizing:border-box;display:flex;flex-direction:column;gap:.85rem;background:var(--paper);border:1px solid rgba(244,98,13,.35);transition:background .3s,border-color .3s}
+.oc-top{display:flex;justify-content:space-between;align-items:center}
+.oc-ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--orange);color:#111;transition:background .3s,color .3s}
+.oc-ic svg{width:22px;height:22px}
+.oc-tag{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-deep)}
+.oc-card h3{font-size:1.5rem;letter-spacing:-.02em}
+.oc-card p{margin:0;font-size:.95rem;line-height:1.55;color:var(--slate)}
+.oc-card .b{display:none}
+.oc-grid.is-before .oc-card{background:transparent;border-color:var(--line)}
+.oc-grid.is-before .oc-ic{background:var(--line);color:var(--slate)}
+.oc-grid.is-before .oc-tag,.oc-grid.is-before .oc-card h3{color:var(--slate)}
+.oc-grid.is-before .a{display:none}
+.oc-grid.is-before .b{display:block}
+:root[data-theme="dark"] .oc-tag{color:#FF8A4C}
+.oc-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1rem;margin-top:2.6rem;text-align:center}
+.oc-cta span{color:var(--slate)}
+.oc-cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 1.4rem;border-radius:999px;background:var(--ink);color:var(--paper);font-family:'Space Grotesk',sans-serif;font-weight:600;text-decoration:none;transition:transform .15s}
+.oc-cta a:hover{transform:translateY(-2px)}
+
+/* ===== services (editorial accordion) ===== */
+.svc-dark{background:#121110;color:#F3F2EF;border-top:1px solid #2C2925}
+.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:3rem}
+.svc-head .eyebrow{color:#FF8A4C;letter-spacing:.12em}
+.svc-head h2{color:#F3F2EF;font-size:clamp(2.2rem,5.4vw,4rem);line-height:1;letter-spacing:-.04em;max-width:760px}
+.svc-head h2 span{color:#8C867D}
+.svc-head p{margin:0;max-width:340px;color:#B3ADA4;line-height:1.55}
+.svc-acc{border-top:1px solid #2C2925}
+.svc-item{border-bottom:1px solid #2C2925;scroll-margin-top:90px}
+.svc-trigger{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;padding:1.75rem 0;border:0;background:transparent;color:#D9D4CC;text-align:left;cursor:pointer;font:inherit}
+.svc-num{flex:none;width:48px;font-family:'Space Grotesk',sans-serif;color:#8C867D}
+.svc-title{flex:1 1 300px;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,3.6vw,2.75rem);font-weight:600;letter-spacing:-.03em;line-height:1.05;transition:color .2s}
+.svc-tag{flex:0 1 320px;font-size:.95rem;line-height:1.5;color:#B3ADA4}
+.svc-btn{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid #3A3632;display:flex;align-items:center;justify-content:center;color:#F3F2EF;transition:background .2s,border-color .2s,transform .3s}
+.svc-btn svg{width:20px;height:20px}
+.svc-trigger:hover .svc-title{color:#fff}
+.svc-trigger:hover .svc-btn{border-color:var(--orange)}
+.svc-trigger:focus-visible{outline:2px solid #FF8A4C;outline-offset:4px}
+.svc-item.open .svc-title{color:#fff}
+.svc-item.open .svc-num{color:#FF8A4C}
+.svc-item.open .svc-btn{background:var(--orange);border-color:var(--orange);color:#121110;transform:rotate(45deg)}
+.svc-panel{padding:0 0 2.25rem 80px}
+.svc-panel[hidden]{display:none}
+.svc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.75rem;margin-bottom:1.5rem}
+.svc-cards div{padding:1.35rem;border-radius:16px;background:#1C1A17;border:1px solid #2C2925}
+.svc-cards b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin-bottom:.4rem;color:#F3F2EF}
+.svc-cards span{font-size:.88rem;line-height:1.5;color:#B3ADA4}
+.svc-go{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 1.35rem;border-radius:999px;background:var(--orange);color:#121110;font-family:'Space Grotesk',sans-serif;font-weight:600;text-decoration:none}
+.svc-go:hover{transform:translateY(-2px)}
+@media(max-width:700px){.svc-panel{padding-left:0}.svc-num{width:auto}}
+@media(prefers-reduced-motion:reduce){.need-btn,.svc-btn,.oc-card,.oc-ic{transition:none}}
 </style>
 </head>
 <body data-page="home">
@@ -274,52 +343,94 @@ details p{margin-top:.6rem;font-size:.9rem}
     </div>
   </section>
 
-  <section id="needs" style="background:var(--fog)">
+  <section id="needs" class="needs-dark">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">WHAT DOES YOUR BUSINESS NEED?</p>
-        <h2>Not every business needs a new website.</h2>
-        <p>Select what sounds like you — we'll point to the capabilities that actually help.</p>
+        <h2>Not every business needs a <s>new website.</s></h2>
+        <p>Tap everything that sounds like you. We'll point to the capabilities that actually move the needle.</p>
       </div>
-      <div class="need-grid reveal" id="needGrid">
-        <button class="need-btn" data-r="More qualified leads and a stronger acquisition system." data-t="Lead Generation,Digital Marketing,Conversion Optimization">More qualified leads</button>
-        <button class="need-btn" data-r="Better search visibility across traditional and AI-powered search." data-t="SEO,AEO &amp; AI Search,Technical SEO">Better search visibility</button>
-        <button class="need-btn" data-r="A site that converts the traffic you already have." data-t="Conversion Optimization,UI/UX Design,Web Development">Convert existing traffic</button>
-        <button class="need-btn" data-r="Systems to replace spreadsheets and manual work." data-t="Business Automation,CRM &amp; ERP,API &amp; System Integration">Outgrown spreadsheets</button>
-        <button class="need-btn" data-r="A custom application or SaaS platform built around your operation." data-t="SaaS &amp; Software Development,App Development">A custom app or SaaS</button>
-        <button class="need-btn" data-r="An online store with better conversion, automation and retention." data-t="Shopify,WooCommerce,eCommerce Growth">A better eCommerce store</button>
-        <button class="need-btn" data-r="A connected digital strategy, not another disconnected tool." data-t="Digital Marketing,Business Automation,Analytics &amp; Reporting">One connected strategy</button>
-        <button class="need-btn" data-r="Not sure yet — and that's fine. We start with the problem, not a package." data-t="Free Consultation">Not sure where to start</button>
+      <div class="need-pills reveal" id="needGrid" role="group" aria-label="Business needs">
+        <button type="button" class="need-btn" aria-pressed="false" data-r="More qualified leads and a stronger acquisition system." data-t="Lead Generation,Digital Marketing,Conversion Optimization"><svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>More qualified leads</button>
+        <button type="button" class="need-btn" aria-pressed="false" data-r="Better search visibility across traditional and AI-powered search." data-t="SEO,AEO &amp; AI Search,Technical SEO"><svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Better search visibility</button>
+        <button type="button" class="need-btn" aria-pressed="false" data-r="A site that converts the traffic you already have." data-t="Conversion Optimization,UI/UX Design,Web Development"><svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Convert existing traffic</button>
+        <button type="button" class="need-btn" aria-pressed="false" data-r="Systems to replace spreadsheets and manual work." data-t="Business Automation,CRM &amp; ERP,API &amp; System Integration"><svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Outgrown spreadsheets</button>
+        <button type="button" class="need-btn" aria-pressed="false" data-r="A custom application or SaaS platform built around your operation." data-t="SaaS &amp; Software Development,App Development"><svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>A custom app or SaaS</button>
+        <button type="button" class="need-btn" aria-pressed="false" data-r="An online store with better conversion, automation and retention." data-t="Shopify,WooCommerce,eCommerce Growth"><svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>A better eCommerce store</button>
+        <button type="button" class="need-btn" aria-pressed="false" data-r="A connected digital strategy, not another disconnected tool." data-t="Digital Marketing,Business Automation,Analytics &amp; Reporting"><svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>One connected strategy</button>
+        <button type="button" class="need-btn" aria-pressed="false" data-r="Not sure yet — and that's fine. We start with the problem, not a package." data-t="Free Consultation"><svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Not sure where to start</button>
       </div>
-      <div class="need-result reveal" id="needResult"><p class="ph">Pick one or more above and we'll show you where to start.</p></div>
+      <div class="need-bar reveal">
+        <div class="need-bar-info" aria-live="polite">
+          <span class="need-count"><b id="needCount">0 selected</b> · capabilities that fit</span>
+          <div class="need-tags" id="needResult"><span class="ph">Nothing yet — pick a goal above.</span></div>
+        </div>
+        <a class="need-cta" href="#contact">Show me where to start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </div>
   </section>
 
-  <section id="services">
+  <section id="services" class="svc-dark">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">OUR SERVICES</p>
-        <h2>One partner. Multiple digital capabilities.</h2>
+      <div class="svc-head reveal">
+        <div>
+          <p class="eyebrow">OUR SERVICES</p>
+          <h2>One partner.<br><span>Multiple digital capabilities.</span></h2>
+        </div>
         <p>Everything we do, laid out — technology, growth, marketing, creative, commerce and automation.</p>
       </div>
-      <div class="svc-grid" id="svcGrid"></div>
+      <div class="svc-acc" id="svcGrid"></div>
     </div>
   </section>
 
-  <section style="background:var(--fog)">
+  <section id="outcomes" style="background:var(--fog)">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">HOW WE CAN CHANGE YOUR BUSINESS</p>
-        <h2>We don't measure success by deliverables.</h2>
-        <p>A website is a deliverable — more qualified enquiries is the outcome. Here's the shift we aim for:</p>
+      <div class="oc-head reveal">
+        <div class="section-head">
+          <p class="eyebrow">HOW WE CAN CHANGE YOUR BUSINESS</p>
+          <h2>We don't measure success by deliverables.</h2>
+          <p>A website is a deliverable — more qualified enquiries is the outcome. Flip the switch to see the shift we aim for.</p>
+        </div>
+        <div class="oc-toggle" role="group" aria-label="Compare before and after">
+          <button type="button" data-view="before" aria-pressed="false">Before</button>
+          <button type="button" data-view="after" aria-pressed="true">With Markify X</button>
+        </div>
       </div>
-      <div class="transform reveal">
-        <div class="t-row"><span class="t-from">Scattered tools</span><span class="t-arrow">→</span><span class="t-to">Connected digital systems</span></div>
-        <div class="t-row"><span class="t-from">Manual processes</span><span class="t-arrow">→</span><span class="t-to">Automated operations</span></div>
-        <div class="t-row"><span class="t-from">Weak online visibility</span><span class="t-arrow">→</span><span class="t-to">Stronger visibility</span></div>
-        <div class="t-row"><span class="t-from">Low conversion</span><span class="t-arrow">→</span><span class="t-to">Better customer journeys</span></div>
-        <div class="t-row"><span class="t-from">Disconnected marketing</span><span class="t-arrow">→</span><span class="t-to">Measurable marketing</span></div>
-        <div class="t-row"><span class="t-from">Limited growth</span><span class="t-arrow">→</span><span class="t-to">Scalable growth</span></div>
+      <div class="oc-grid reveal" id="ocGrid">
+        <article class="oc-card">
+          <div class="oc-top"><span class="oc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></span><span class="oc-tag"><span class="a">Outcome</span><span class="b">Today</span></span></div>
+          <h3><span class="a">Connected digital systems</span><span class="b">Scattered tools</span></h3>
+          <p><span class="a">Your site, CRM and tools share one source of truth.</span><span class="b">Data lives in five places and nothing talks to anything else.</span></p>
+        </article>
+        <article class="oc-card">
+          <div class="oc-top"><span class="oc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><span class="oc-tag"><span class="a">Outcome</span><span class="b">Today</span></span></div>
+          <h3><span class="a">Automated operations</span><span class="b">Manual processes</span></h3>
+          <p><span class="a">Repetitive work runs itself, so people focus on customers.</span><span class="b">Your team copies, pastes and chases the same tasks every week.</span></p>
+        </article>
+        <article class="oc-card">
+          <div class="oc-top"><span class="oc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="oc-tag"><span class="a">Outcome</span><span class="b">Today</span></span></div>
+          <h3><span class="a">Stronger visibility</span><span class="b">Weak online visibility</span></h3>
+          <p><span class="a">You show up in search and AI answers when it matters.</span><span class="b">Buyers search for what you sell and find competitors instead.</span></p>
+        </article>
+        <article class="oc-card">
+          <div class="oc-top"><span class="oc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span class="oc-tag"><span class="a">Outcome</span><span class="b">Today</span></span></div>
+          <h3><span class="a">Better customer journeys</span><span class="b">Low conversion</span></h3>
+          <p><span class="a">Clear paths turn visits into enquiries, calls and sales.</span><span class="b">Visitors arrive, look around and leave without a word.</span></p>
+        </article>
+        <article class="oc-card">
+          <div class="oc-top"><span class="oc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="oc-tag"><span class="a">Outcome</span><span class="b">Today</span></span></div>
+          <h3><span class="a">Measurable marketing</span><span class="b">Disconnected marketing</span></h3>
+          <p><span class="a">Every channel is tracked, so budget follows results.</span><span class="b">Spend goes out across channels with no clear view of what works.</span></p>
+        </article>
+        <article class="oc-card">
+          <div class="oc-top"><span class="oc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 16l4-4 3 3 7-7M15 8h5v5"/></svg></span><span class="oc-tag"><span class="a">Outcome</span><span class="b">Today</span></span></div>
+          <h3><span class="a">Scalable growth</span><span class="b">Limited growth</span></h3>
+          <p><span class="a">Foundations built to handle the next stage of the business.</span><span class="b">Systems that worked at ten customers break at a hundred.</span></p>
+        </article>
+      </div>
+      <div class="oc-cta reveal">
+        <span>Want to see which row is costing you the most?</span>
+        <a href="#contact">Get a free audit</a>
       </div>
     </div>
   </section>
@@ -523,13 +634,39 @@ const svcGrid=document.getElementById('svcGrid');
 const SVC_SLUGS=['svc-technology','svc-growth','svc-marketing','svc-creative','svc-commerce','svc-automation'];
 const SVC_LINKS=['development.html','marketing.html#seo','marketing.html','marketing.html#branding','development.html#shopify','marketing.html#automation'];
 const SVC_LABEL=['Development services','SEO & AI search','Marketing services','Branding & design','Shopify & eCommerce','Marketing automation'];
+const SVC_TAGS=['Build the systems behind your business.','Put your business in front of people actively searching.','Turn attention into business.','Make your business look as good as it performs.','Build and grow your online store.','Spend less time managing repetitive work.'];
 svcGrid.innerHTML=SERVICES.map((c,i)=>`
-  <div class="svc-card" id="${SVC_SLUGS[i]}">
-    <div class="svc-card-head"><span class="ic-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${c.ic}</svg></span><h3>${c.name}</h3></div>
-    <p class="tagline">${c.tagline}</p>
-    <ul>${c.items.map(([n,d])=>`<li><b>${n}</b><span>${d}</span></li>`).join('')}</ul>
-    <a class="svc-more" href="${SVC_LINKS[i]}">Explore ${SVC_LABEL[i]} →</a>
+  <div class="svc-item${i===0?' open':''}" id="${SVC_SLUGS[i]}">
+    <button type="button" class="svc-trigger" aria-expanded="${i===0}" aria-controls="${SVC_SLUGS[i]}-panel">
+      <span class="svc-num">${String(i+1).padStart(2,'0')}</span>
+      <span class="svc-title">${c.name}</span>
+      <span class="svc-tag">${SVC_TAGS[i]}</span>
+      <span class="svc-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span>
+    </button>
+    <div class="svc-panel" id="${SVC_SLUGS[i]}-panel"${i===0?'':' hidden'}>
+      <div class="svc-cards">${c.items.map(([n,d])=>`<div><b>${n}</b><span>${d}</span></div>`).join('')}</div>
+      <a class="svc-go" href="${SVC_LINKS[i]}">Explore ${SVC_LABEL[i]} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>`).join('');
+const svcOpen=(item)=>{
+  svcGrid.querySelectorAll('.svc-item').forEach(it=>{
+    const on=it===item&&!it.classList.contains('open');
+    it.classList.toggle('open',on);
+    it.querySelector('.svc-trigger').setAttribute('aria-expanded',on);
+    it.querySelector('.svc-panel').hidden=!on;
+  });
+};
+svcGrid.querySelectorAll('.svc-trigger').forEach(t=>t.addEventListener('click',()=>svcOpen(t.closest('.svc-item'))));
+const svcFromHash=()=>{const el=location.hash&&document.getElementById(location.hash.slice(1));if(el&&el.classList.contains('svc-item')&&!el.classList.contains('open'))svcOpen(el);};
+svcFromHash();window.addEventListener('hashchange',svcFromHash);
+
+// outcomes before/after toggle
+const ocGrid=document.getElementById('ocGrid');
+document.querySelectorAll('.oc-toggle button').forEach(b=>b.addEventListener('click',()=>{
+  const before=b.dataset.view==='before';
+  ocGrid.classList.toggle('is-before',before);
+  document.querySelectorAll('.oc-toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+}));
 
 // pillar hub diagram
 const PILLARS=[
@@ -557,20 +694,18 @@ PILLARS.forEach(([name],i)=>{
 });
 
 // needs selector
-const needGrid=document.getElementById('needGrid'), needResult=document.getElementById('needResult');
-const selectedNeeds=new Set();
-needGrid.querySelectorAll('.need-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    btn.classList.toggle('active');
-    if(btn.classList.contains('active')) selectedNeeds.add(btn); else selectedNeeds.delete(btn);
-    if(selectedNeeds.size===0){ needResult.innerHTML='<p class="ph">Pick one or more above and we\'ll show you where to start.</p>'; return; }
-    let html='';
-    const tagSet=new Set();
-    [...selectedNeeds].forEach(b=>{ html+=`<p style="margin-bottom:.5rem">${b.dataset.r}</p>`; b.dataset.t.split(',').forEach(t=>tagSet.add(t)); });
-    html+=`<div class="need-tags">${[...tagSet].map(t=>`<span>${t}</span>`).join('')}</div>`;
-    needResult.innerHTML=html;
-  });
-});
+const needGrid=document.getElementById('needGrid'), needResult=document.getElementById('needResult'), needCount=document.getElementById('needCount');
+const renderNeeds=()=>{
+  const on=[...needGrid.querySelectorAll('.need-btn[aria-pressed="true"]')];
+  needCount.textContent=on.length+' selected';
+  if(!on.length){needResult.innerHTML='<span class="ph">Nothing yet — pick a goal above.</span>';return;}
+  const tags=new Set();on.forEach(b=>b.dataset.t.split(',').forEach(t=>tags.add(t)));
+  needResult.innerHTML=[...tags].map(t=>`<span>${t}</span>`).join('');
+};
+needGrid.querySelectorAll('.need-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')!=='true');
+  renderNeeds();
+}));
 
 
 })();
