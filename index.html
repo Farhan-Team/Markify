@@ -153,8 +153,9 @@ details p{margin-top:.6rem;font-size:.9rem}
   }
 
 /* ===== needs selector — approved V2 pill picker (light + dark) ===== */
-.needs-sec{--n-bg:var(--fog);--n-card:var(--paper);--n-chip:var(--fog);--n-border:rgba(17,17,17,.18);--n-strike:#A39E95;--n-sub:#57534B;--n-eyebrow:#C9490A;background:var(--n-bg);color:var(--ink)}
-:root[data-theme="dark"] .needs-sec{--n-bg:#121110;--n-card:#1A1816;--n-chip:#26231F;--n-border:#3A3632;--n-strike:#6E6860;--n-sub:#B3ADA4;--n-eyebrow:#FF8A4C}
+/* always dark, in light and dark theme */
+.needs-sec,.svc-sec,#outcomes{--ink:#F2F0EC;--paper:#121110;--fog:#1B1918;--line:rgba(242,240,236,.14);--slate:#B0ACA4;--orange-deep:#FF8A4C;color:var(--ink);color-scheme:dark}
+.needs-sec{--n-bg:#121110;--n-card:#1A1816;--n-chip:#26231F;--n-border:#3A3632;--n-strike:#6E6860;--n-sub:#B3ADA4;--n-eyebrow:#FF8A4C;background:var(--n-bg)}
 .needs-sec .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
 .needs-sec .section-head{max-width:880px;margin-inline:auto;margin-bottom:0}
 .needs-sec .eyebrow{display:inline-flex;align-items:center;gap:.5rem;color:var(--n-eyebrow);letter-spacing:.12em}
@@ -252,8 +253,7 @@ details p{margin-top:.6rem;font-size:.9rem}
 @media(max-width:700px){.oc-grid{grid-template-columns:1fr}}
 
 /* ===== services — approved V3 editorial accordion (light + dark) ===== */
-.svc-sec{--s-bg:var(--paper);--s-card:var(--fog);--s-line:rgba(17,17,17,.12);--s-ring:rgba(17,17,17,.2);--s-sub:#57534B;--s-dim:#8A857C;--s-title:#2A2824;--s-eyebrow:#C9490A;background:var(--s-bg);color:var(--ink)}
-:root[data-theme="dark"] .svc-sec{--s-bg:#121110;--s-card:#1C1A17;--s-line:#2C2925;--s-ring:#3A3632;--s-sub:#B3ADA4;--s-dim:#8C867D;--s-title:#D9D4CC;--s-eyebrow:#FF8A4C}
+.svc-sec{background:var(--s-bg);--s-bg:#121110;--s-card:#1C1A17;--s-line:#2C2925;--s-ring:#3A3632;--s-sub:#B3ADA4;--s-dim:#8C867D;--s-title:#D9D4CC;--s-eyebrow:#FF8A4C;border-top:1px solid #2C2925}
 .svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:3rem}
 .svc-head .section-head{max-width:760px;margin-bottom:0}
 .svc-head .eyebrow{color:var(--s-eyebrow);letter-spacing:.12em}
@@ -431,7 +431,7 @@ details p{margin-top:.6rem;font-size:.9rem}
     </div>
   </section>
 
-  <section id="outcomes" style="background:var(--fog)">
+  <section id="outcomes" style="background:#0E0D0C;border-top:1px solid #2C2925">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">HOW WE CAN CHANGE YOUR BUSINESS</p>
