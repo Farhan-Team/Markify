@@ -30,3 +30,45 @@
     });
   });
 })();
+
+/* real results: bars, filters, screenshot lightbox */
+(function () {
+  function onView(el, fn) {
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { fn(); io.disconnect(); } }); }, { threshold: .2 });
+    io.observe(el);
+  }
+  document.querySelectorAll('.rs-bar i[data-w]').forEach(function (i) { i.style.setProperty('--w', i.getAttribute('data-w')); });
+  document.querySelectorAll('.rs-progress,.rs-panel').forEach(function (el) { onView(el, function () { el.classList.add('go'); }); });
+  document.querySelectorAll('.rs-filter').forEach(function (bar) {
+    var cards = document.querySelectorAll('.rs-cases .rs-case');
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var f = b.getAttribute('data-filter');
+      bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      cards.forEach(function (c) {
+        var show = f === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + f + ' ') > -1;
+        c.hidden = !show; if (show) c.classList.add('in');
+      });
+    });
+  });
+  var zooms = document.querySelectorAll('[data-zoom]');
+  if (zooms.length) {
+    var lb = document.createElement('div');
+    lb.className = 'rs-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Screenshot');
+    lb.innerHTML = '<button type="button" aria-label="Close">&times;</button><img alt=""><p></p>';
+    document.body.appendChild(lb);
+    var img = lb.querySelector('img'), cap = lb.querySelector('p'), close = lb.querySelector('button'), last = null;
+    function hide() { lb.classList.remove('on'); document.body.style.overflow = ''; if (last) last.focus(); }
+    zooms.forEach(function (z) {
+      z.addEventListener('click', function () {
+        last = z; img.src = z.getAttribute('data-zoom'); img.alt = (z.querySelector('img') || {}).alt || '';
+        cap.textContent = z.getAttribute('data-cap') || '';
+        lb.classList.add('on'); document.body.style.overflow = 'hidden'; close.focus();
+      });
+    });
+    close.addEventListener('click', hide);
+    lb.addEventListener('click', function (e) { if (e.target === lb) hide(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('on')) hide(); });
+  }
+})();
